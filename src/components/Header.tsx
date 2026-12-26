@@ -24,6 +24,7 @@ import {
   CurrencyCode,
   MEGA_MENUS,
   PRODUCTS,
+  TOP_CATEGORY_TILES,
   formatPrice,
   productHref,
 } from "@/data/catalog";
@@ -45,6 +46,8 @@ const NAV_LINKS: {
   { slug: "vintage-costumes", label: "Vintage Costumes" },
   { slug: "winter-style", label: "Winter Style" },
   { slug: "lighting", label: "Light & Lighting" },
+  { slug: "cosmetics", label: "Cosmetics" },
+  { slug: "electronics", label: "Electronics" },
   { slug: "carnival", label: "Carnival" },
 ];
 
@@ -410,44 +413,84 @@ export function Header({ activeSlug }: HeaderProps) {
 
         {/* Mega-Menu Dropdown */}
         {categoriesOpen && (
-          <div className="hidden lg:block absolute left-0 right-0 top-full border-y border-[#EAEAEA] bg-white shadow-xl shadow-black/5 z-40">
-            <Container className="grid grid-cols-5 gap-6 py-6">
-              {MEGA_MENUS.map((group) => (
-                <div key={group.id}>
+          <div className="hidden lg:block absolute left-0 right-0 top-full max-h-[calc(100dvh-116px)] overflow-y-auto border-y border-[#EAEAEA] bg-white shadow-xl shadow-black/5 z-40">
+            <Container className="py-6 space-y-6">
+              <div className="grid grid-cols-5 gap-6">
+                {MEGA_MENUS.map((group) => (
+                  <div key={group.id}>
+                    <Link
+                      href={`/category/${group.slug}`}
+                      onClick={() => setCategoriesOpen(false)}
+                      className="text-[13px] font-bold text-[#141416] hover:text-[#D91F26] transition"
+                    >
+                      {group.title}
+                    </Link>
+                    <ul className="mt-2.5 space-y-1.5">
+                      {group.columns
+                        .flatMap((c) => c.links)
+                        .slice(0, 6)
+                        .map((link) => (
+                          <li key={link}>
+                            <Link
+                              href={`/category/${group.slug}?sub=${encodeURIComponent(
+                                link
+                              )}`}
+                              onClick={() => setCategoriesOpen(false)}
+                              className="text-xs text-[#55555E] hover:text-[#D91F26] transition"
+                            >
+                              {link}
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                    <Link
+                      href={`/category/${group.slug}`}
+                      onClick={() => setCategoriesOpen(false)}
+                      className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#D91F26]"
+                    >
+                      Shop all <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border-t border-[#EAEAEA] pt-5">
+                <div className="flex items-center justify-between mb-3.5">
+                  <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-[#141416]">
+                    Browse All Categories
+                  </p>
                   <Link
-                    href={`/category/${group.slug}`}
+                    href="/category/all"
                     onClick={() => setCategoriesOpen(false)}
-                    className="text-[13px] font-bold text-[#141416] hover:text-[#D91F26] transition"
+                    className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#D91F26] hover:underline"
                   >
-                    {group.title}
-                  </Link>
-                  <ul className="mt-2.5 space-y-1.5">
-                    {group.columns
-                      .flatMap((c) => c.links)
-                      .slice(0, 6)
-                      .map((link) => (
-                        <li key={link}>
-                          <Link
-                            href={`/category/${group.slug}?sub=${encodeURIComponent(
-                              link
-                            )}`}
-                            onClick={() => setCategoriesOpen(false)}
-                            className="text-xs text-[#55555E] hover:text-[#D91F26] transition"
-                          >
-                            {link}
-                          </Link>
-                        </li>
-                      ))}
-                  </ul>
-                  <Link
-                    href={`/category/${group.slug}`}
-                    onClick={() => setCategoriesOpen(false)}
-                    className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-[#D91F26]"
-                  >
-                    Shop all <ArrowRight className="h-3 w-3" />
+                    View all products <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>
-              ))}
+                <div className="grid grid-cols-6 gap-2.5">
+                  {TOP_CATEGORY_TILES.map((tile) => (
+                    <Link
+                      key={tile.id}
+                      href={`/category/${tile.slug}`}
+                      onClick={() => setCategoriesOpen(false)}
+                      className="group flex items-center gap-2.5 rounded-[4px] border border-transparent px-2 py-1.5 transition hover:border-[#EAEAEA] hover:bg-[#FAFAFB]"
+                    >
+                      <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-[#F5F5F7] ring-1 ring-black/[0.06]">
+                        <Image
+                          src={tile.image}
+                          alt={tile.label}
+                          fill
+                          sizes="32px"
+                          className="object-cover"
+                        />
+                      </span>
+                      <span className="truncate text-[12px] font-medium text-[#222222] group-hover:text-[#D91F26]">
+                        {tile.label}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </Container>
           </div>
         )}
@@ -497,6 +540,33 @@ export function Header({ activeSlug }: HeaderProps) {
                   {item.label}
                 </Link>
               ))}
+            </div>
+
+            <div className="border-t border-[#EAEAEA] pt-4">
+              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#63636B]">
+                Shop by Category
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {TOP_CATEGORY_TILES.map((tile) => (
+                  <Link
+                    key={tile.id}
+                    href={`/category/${tile.slug}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-[2px] border border-[#F0F0F2] px-2 py-1.5 text-xs font-medium text-[#222222] hover:border-[#D91F26]"
+                  >
+                    <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full bg-[#F5F5F7]">
+                      <Image
+                        src={tile.image}
+                        alt={tile.label}
+                        fill
+                        sizes="28px"
+                        className="object-cover"
+                      />
+                    </span>
+                    <span className="truncate">{tile.label}</span>
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* Currency + sign in: hidden in the top bar below sm */}
