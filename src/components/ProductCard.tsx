@@ -56,9 +56,11 @@ export function ProductCard({
           <span className="text-[15px] sm:text-[16px] font-bold tracking-tight text-[#141416]">
             {formatPrice(product.price, currency)}
           </span>
-          <span className="text-[12px] text-[#888888] line-through truncate">
-            {formatPrice(product.originalPrice, currency)}
-          </span>
+          {product.originalPrice > product.price && (
+            <span className="text-[12px] text-[#888888] line-through truncate">
+              {formatPrice(product.originalPrice, currency)}
+            </span>
+          )}
         </div>
 
         <button
@@ -88,23 +90,25 @@ export function ProductCard({
       </div>
 
       {/* 5 Gold Stars + Rating */}
-      <div className="mt-1.5 flex items-center gap-1.5">
-        <div className="flex items-center gap-[1px]" aria-hidden="true">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <Star
-              key={star}
-              className={`h-[13.5px] w-[13.5px] ${
-                star <= Math.round(product.rating)
-                  ? "fill-[#F7B519] text-[#F7B519]"
-                  : "fill-[#E5E5E5] text-[#E5E5E5]"
-              }`}
-            />
-          ))}
+      {product.reviewCount > 0 && (
+        <div className="mt-1.5 flex items-center gap-1.5">
+          <div className="flex items-center gap-[1px]" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star
+                key={star}
+                className={`h-[13.5px] w-[13.5px] ${
+                  star <= Math.round(product.rating)
+                    ? "fill-[#F7B519] text-[#F7B519]"
+                    : "fill-[#E5E5E5] text-[#E5E5E5]"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-[13px] font-normal text-[#777777] leading-none">
+            {product.rating.toFixed(1)}
+          </span>
         </div>
-        <span className="text-[13px] font-normal text-[#777777] leading-none">
-          {product.rating.toFixed(1)}
-        </span>
-      </div>
+      )}
 
       {/* Optional Flash Deal Progress Bar */}
       {showFlashProgress && product.claimedPercent && (

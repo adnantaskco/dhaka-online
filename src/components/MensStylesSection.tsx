@@ -18,23 +18,23 @@ const LEFT_CAROUSEL_SLIDES: StyleCardItem[] = [
   {
     id: "hoodies",
     label: "HOODIES",
-    image: "/images/mens-style-hoodie.jpg",
-    objectPosition: "object-[50%_18%]",
+    image: "/images/mens-banner-hoodies-v2.jpg",
+    objectPosition: "object-[50%_38%]",
     href: "/category/men?sub=Hoodies",
   },
   {
-    id: "overshirts",
+    id: "shirts",
     label: "OVERSHIRTS",
-    image: "/images/prod-men-jacket.jpg",
-    objectPosition: "object-[50%_18%]",
+    image: "/images/mens-banner-shirts-v2.jpg",
+    objectPosition: "object-center",
     href: "/category/men?sub=Wool%20Overshirts",
   },
   {
-    id: "outerwear-banner",
-    label: "COATS",
-    image: "/images/mens-style-outerwear.jpg",
-    objectPosition: "object-[50%_18%]",
-    href: "/category/men?sub=Outerwear",
+    id: "essentials-edit",
+    label: "MENS EDIT",
+    image: "/images/mens-style-pants.jpg",
+    objectPosition: "object-center",
+    href: "/category/men",
   },
 ];
 
@@ -42,15 +42,15 @@ const MIDDLE_CARDS: StyleCardItem[] = [
   {
     id: "tees",
     label: "TEES",
-    image: "/images/mens-style-tee.jpg",
-    objectPosition: "object-[50%_20%]",
+    image: "/images/mens-banner-tees-v2.jpg",
+    objectPosition: "object-center",
     href: "/category/men?sub=Tees",
   },
   {
     id: "polos",
     label: "POLOS",
-    image: "/images/mens-style-polo.jpg",
-    objectPosition: "object-[50%_26%]",
+    image: "/images/mens-banner-polos-v2.jpg",
+    objectPosition: "object-[50%_45%]",
     href: "/category/men?sub=Polos",
   },
 ];
@@ -59,15 +59,15 @@ const RIGHT_CARDS: StyleCardItem[] = [
   {
     id: "outerwear",
     label: "OUTERWEAR",
-    image: "/images/mens-style-outerwear.jpg",
-    objectPosition: "object-[50%_22%]",
+    image: "/images/mens-banner-knitwear-v2.jpg",
+    objectPosition: "object-center",
     href: "/category/men?sub=Outerwear",
   },
   {
     id: "pants",
     label: "PANTS",
-    image: "/images/mens-style-pants.jpg",
-    objectPosition: "object-[20%_50%]",
+    image: "/images/mens-banner-pants-v2.jpg",
+    objectPosition: "object-[50%_58%]",
     href: "/category/men?sub=Pants",
   },
 ];

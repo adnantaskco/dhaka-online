@@ -8,10 +8,13 @@ import { ShoesAccessoriesSection } from "@/components/ShoesAccessoriesSection";
 import { CosmeticsSection } from "@/components/CosmeticsSection";
 import { ElectronicsSection } from "@/components/ElectronicsSection";
 import { DiscoverMoreSection } from "@/components/DiscoverMoreSection";
+import { FeatureSection } from "@/components/FeatureSection";
+import { FeaturedProductsSection } from "@/components/FeaturedProductsSection";
 import { FlashDealsSection } from "@/components/FlashDealsSection";
 import { BridalSpotlightSection } from "@/components/BridalSpotlightSection";
 import { DualSpotlightsSection } from "@/components/DualSpotlightsSection";
 import { JustForYouSection } from "@/components/JustForYouSection";
+import { ProductTabsSection } from "@/components/ProductTabsSection";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { NewsletterSection } from "@/components/NewsletterSection";
 import { Footer } from "@/components/Footer";
@@ -28,16 +31,26 @@ export default function Home() {
       {/* 3. Categories Strip */}
       <CategoryStrip />
 
+      {/* Store features */}
+      {/* <FeatureSection /> */}
+
       <FlashDealsSection />
+      
 
       {/* 4. Men's Styles */}
       <MensStylesSection />
+
+      {/* Featured Products */}
+      <FeaturedProductsSection />
 
       {/* 5. Wedding & Occasion */}
       <WeddingOccasionSection />
 
       {/* 6. Home & Living */}
       <HomeLivingSection />
+
+      {/* Product tabs */}
+      <ProductTabsSection />
 
       {/* 7. Shoes & Accessories */}
       <ShoesAccessoriesSection />

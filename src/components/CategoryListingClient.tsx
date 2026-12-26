@@ -91,7 +91,7 @@ export function CategoryListingClient({
     [baseProducts]
   );
   const facetMaterials = useMemo(
-    () => Array.from(new Set(baseProducts.map((p) => p.material))),
+    () => Array.from(new Set(baseProducts.map((p) => p.material).filter(Boolean))),
     [baseProducts]
   );
   const facetColors = useMemo(

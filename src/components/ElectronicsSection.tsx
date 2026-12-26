@@ -11,7 +11,9 @@ import { useShop } from "./ShopProvider";
 
 const SLIDE_MS = 3500;
 const RESUME_AFTER_TOUCH_MS = 5000;
-const ELECTRONICS = PRODUCTS.filter((p) => p.category === "electronics");
+const ELECTRONICS = PRODUCTS.filter(
+  (p) => p.category === "electronics"
+).slice(0, 8);
 
 /** Moves the rail one card, wrapping around at either end. */
 function slide(rail: HTMLElement, direction: 1 | -1) {

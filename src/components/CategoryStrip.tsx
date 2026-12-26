@@ -18,7 +18,7 @@ export function CategoryStrip() {
               href={`/category/${tile.slug}`}
               className="group flex shrink-0 flex-col items-center text-center focus:outline-none lg:w-full"
             >
-              <span className="relative block h-[116px] w-[116px] sm:h-[138px] sm:w-[138px] lg:aspect-square lg:h-auto lg:w-full overflow-hidden rounded-full bg-white transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-0.5">
+              <span className="relative block h-[116px] w-[116px] sm:h-[138px] sm:w-[138px] lg:aspect-square lg:h-auto lg:w-full overflow-hidden rounded-full bg-[#F5F5F7] ring-1 ring-black/[0.07] transition-all duration-300 group-hover:shadow-md group-hover:-translate-y-0.5 group-hover:ring-black/15">
                 <Image
                   src={tile.image}
                   alt={tile.label}

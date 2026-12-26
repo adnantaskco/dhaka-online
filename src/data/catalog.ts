@@ -1,3 +1,5 @@
+import { buildMarketProducts } from "./marketProducts";
+
 export type CurrencyCode = "USD" | "EUR" | "GBP" | "BDT";
 
 export interface CurrencyConfig {
@@ -76,7 +78,8 @@ export type CategoryId =
   | "lighting"
   | "accessories"
   | "cosmetics"
-  | "electronics";
+  | "electronics"
+  | "sports";
 
 export interface Product {
   id: string;
@@ -124,7 +127,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "graphic-shop",
     label: "Graphic Shop",
     slug: "graphic-shop",
-    image: "/images/cat-graphic.jpg",
+    image: "/images/cat-graphic-v2.jpg",
     categoryId: "all",
     subcategories: ["Trending Prints", "Statement Tees", "Best Sellers", "New Arrivals"],
   },
@@ -132,7 +135,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "men",
     label: "Men",
     slug: "men",
-    image: "/images/cat-men.jpg",
+    image: "/images/cat-men-v2.jpg",
     categoryId: "men",
     subcategories: ["Hoodies", "Tees", "Polos", "Outerwear", "Pants", "Wool Overshirts"],
   },
@@ -140,7 +143,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "women",
     label: "Women",
     slug: "women",
-    image: "/images/cat-women.jpg",
+    image: "/images/cat-women-v2.jpg",
     categoryId: "women",
     subcategories: ["Blazers", "Trench Coats", "Evening Wear", "Party Wear"],
   },
@@ -148,7 +151,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "home-garden",
     label: "Home & Garden",
     slug: "lighting",
-    image: "/images/cat-home.jpg",
+    image: "/images/cat-home-v2.jpg",
     categoryId: "lighting",
     subcategories: ["Lighting", "Home Textiles", "Kitchen & Dining", "Storage", "Slipcover", "Home Decor"],
   },
@@ -156,7 +159,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "shoes-acc",
     label: "Shoes & Acc.",
     slug: "accessories",
-    image: "/images/cat-shoes.jpg",
+    image: "/images/cat-shoes-v2.jpg",
     categoryId: "accessories",
     subcategories: ["Women's Shoes", "Men's Shoes", "Bags", "Accessories"],
   },
@@ -164,7 +167,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "wedding-occasion",
     label: "Wedding & Occasion",
     slug: "wedding",
-    image: "/images/cat-wedding.jpg",
+    image: "/images/cat-wedding-v2.jpg",
     categoryId: "wedding",
     subcategories: ["Wedding Gown", "Evening Dress", "Carnival", "Custom Tailored"],
   },
@@ -172,7 +175,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "cosmetics",
     label: "Cosmetics",
     slug: "cosmetics",
-    image: "/images/cos-blush.jpg",
+    image: "/images/cat-cosmetics-v2.jpg",
     categoryId: "cosmetics",
     subcategories: ["Skincare", "Face", "Eyes", "Nails", "Brushes & Tools"],
   },
@@ -180,7 +183,7 @@ export const TOP_CATEGORY_TILES: TopCategoryTile[] = [
     id: "electronics",
     label: "Electronics",
     slug: "electronics",
-    image: "/images/ele-headphones-premium.jpg",
+    image: "/images/cat-electronics-v2.jpg",
     categoryId: "electronics",
     subcategories: ["Headphones", "Laptops", "Phones", "Keyboards & Mice"],
   },
@@ -511,6 +514,8 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 389,
     badge: "NEW IN",
+    isFlashSale: true,
+    claimedPercent: 62,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: true,
@@ -645,6 +650,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 39.0,
     rating: 4.8,
     reviewCount: 891,
+    isFlashSale: true,
+    claimedPercent: 85,
     deliveryWindow: "Dec 29 – Jan 2",
     expressWindow: "Dec 27 – Dec 29",
     freeShippingEligible: false,
@@ -1095,6 +1102,8 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 511,
     badge: "NEW IN",
+    isFlashSale: true,
+    claimedPercent: 79,
     deliveryWindow: "Dec 29 – Jan 3",
     expressWindow: "Dec 27 – Dec 29",
     freeShippingEligible: true,
@@ -1175,6 +1184,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 138.0,
     rating: 4.9,
     reviewCount: 447,
+    isFlashSale: true,
+    claimedPercent: 57,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: true,
@@ -1255,6 +1266,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 42.0,
     rating: 4.9,
     reviewCount: 608,
+    isFlashSale: true,
+    claimedPercent: 66,
     deliveryWindow: "Dec 28 – Jan 2",
     expressWindow: "Dec 26 – Dec 28",
     freeShippingEligible: false,
@@ -1333,6 +1346,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 38.0,
     rating: 4.8,
     reviewCount: 214,
+    isFlashSale: true,
+    claimedPercent: 68,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1383,6 +1398,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 36.0,
     rating: 4.8,
     reviewCount: 302,
+    isFlashSale: true,
+    claimedPercent: 59,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1408,6 +1425,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 45.0,
     rating: 4.9,
     reviewCount: 411,
+    isFlashSale: true,
+    claimedPercent: 81,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1458,6 +1477,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 39.0,
     rating: 4.8,
     reviewCount: 187,
+    isFlashSale: true,
+    claimedPercent: 46,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1533,6 +1554,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 68.0,
     rating: 4.9,
     reviewCount: 358,
+    isFlashSale: true,
+    claimedPercent: 73,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1583,6 +1606,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 159.0,
     rating: 4.9,
     reviewCount: 386,
+    isFlashSale: true,
+    claimedPercent: 77,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: true,
@@ -1608,6 +1633,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 98.0,
     rating: 4.8,
     reviewCount: 421,
+    isFlashSale: true,
+    claimedPercent: 64,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1658,6 +1685,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 449.0,
     rating: 4.7,
     reviewCount: 264,
+    isFlashSale: true,
+    claimedPercent: 52,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: true,
@@ -1683,6 +1712,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 129.0,
     rating: 4.8,
     reviewCount: 297,
+    isFlashSale: true,
+    claimedPercent: 43,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1708,6 +1739,8 @@ export const PRODUCTS: Product[] = [
     originalPrice: 29.0,
     rating: 4.7,
     reviewCount: 342,
+    isFlashSale: true,
+    claimedPercent: 88,
     deliveryWindow: "Dec 30 – Jan 4",
     expressWindow: "Dec 28 – Dec 30",
     freeShippingEligible: false,
@@ -1769,6 +1802,7 @@ export const PRODUCTS: Product[] = [
     highlights: ["Pink backlighting", "Low-light friendly", "Dark matte keys"],
     reviews: [],
   },
+  ...buildMarketProducts(CURRENCIES.BDT.rate),
 ];
 
 export function productHref(product: Product): string {
@@ -1777,6 +1811,19 @@ export function productHref(product: Product): string {
 
 export function getProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.id === slug);
+}
+
+/** Takes one product per category in turn, so a list stays varied. */
+export function mixByCategory(products: Product[]): Product[] {
+  const groups = new Map<string, Product[]>();
+  for (const p of products) {
+    groups.set(p.category, [...(groups.get(p.category) ?? []), p]);
+  }
+  const lists = [...groups.values()];
+  const longest = Math.max(0, ...lists.map((l) => l.length));
+  return Array.from({ length: longest }, (_, i) =>
+    lists.flatMap((l) => l[i] ?? [])
+  ).flat();
 }
 
 /** Same category first (same type leading), then same gender to fill the row. */
@@ -1947,11 +1994,24 @@ export const CATEGORY_PAGES: Record<string, CategoryPageConfig> = {
     ],
     matcher: (p) => p.category === "electronics",
   },
+  sports: {
+    slug: "sports",
+    title: "Sports & Outdoors",
+    parentBreadcrumb: "Sports",
+    description: "Hand grips, gym gear, jerseys and fishing lures.",
+    circles: [
+      { label: "Hand Grips", image: "/images/market/acs-hand-grip-strengthener.jpg", subFilter: "Hand Grips" },
+      { label: "Gym Gear", image: "/images/market/arm-blaster-bicep-pro.jpg", subFilter: "Gym Gear" },
+      { label: "Jerseys", image: "/images/market/brazil-world-cup-jersey.jpg", subFilter: "Jerseys" },
+      { label: "Fishing", image: "/images/market/frog-lure-fishing-bait.jpg", subFilter: "Fishing" },
+    ],
+    matcher: (p) => p.category === "sports",
+  },
   "flash-sale": {
     slug: "flash-sale",
     title: "Flash Sale Deals",
     parentBreadcrumb: "Promotions",
-    description: "Limited-time markdowns up to 55% off across dresses, lighting, and winter layers.",
+    description: "Limited-time markdowns up to 55% off across fashion, home, cosmetics and electronics.",
     circles: TOP_CATEGORY_TILES.map((t) => ({
       label: t.label,
       image: t.image,

@@ -218,11 +218,13 @@ export function ProductDetailClient({
               <h1 className="text-2xl font-bold leading-tight tracking-tight xl:text-[28px]">
                 {product.name}
               </h1>
-              <div className="mt-2.5 flex items-center gap-2 text-sm">
-                <Stars rating={product.rating} />
-                <span className="sr-only">Rated</span>
-                <span>{product.rating.toFixed(1)}</span>
-              </div>
+              {product.reviewCount > 0 && (
+                <div className="mt-2.5 flex items-center gap-2 text-sm">
+                  <Stars rating={product.rating} />
+                  <span className="sr-only">Rated</span>
+                  <span>{product.rating.toFixed(1)}</span>
+                </div>
+              )}
 
               <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#55555E]">
                 {product.description}
@@ -582,9 +584,11 @@ export function ProductDetailClient({
                       <span className="block truncate font-medium group-hover:text-[#D91F26]">
                         {s.name}
                       </span>
-                      <span className="block text-xs text-[#77777F] line-through">
-                        {formatPrice(s.originalPrice, currency)}
-                      </span>
+                      {s.originalPrice > s.price && (
+                        <span className="block text-xs text-[#77777F] line-through">
+                          {formatPrice(s.originalPrice, currency)}
+                        </span>
+                      )}
                       <span className="block font-bold">
                         {formatPrice(s.price, currency)}
                       </span>
