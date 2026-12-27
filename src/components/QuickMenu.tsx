@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -11,11 +10,12 @@ import {
   Tag,
 } from "lucide-react";
 import { ORDER_PHONE, whatsAppUrl } from "@/lib/contact";
+import { useHoverMenu } from "@/lib/useHoverMenu";
 import { useShop } from "./ShopProvider";
 
 const LINKS: { label: string; href: string; icon: LucideIcon }[] = [
-  { label: "Flash Sales", href: "/category/flash-sale", icon: ShoppingBag },
-  { label: "Special Offers", href: "/category/special-offers", icon: Tag },
+  { label: "Flash Sales", href: "/flash-sale", icon: ShoppingBag },
+  { label: "Special Offers", href: "/special-offers", icon: Tag },
 ];
 
 const CONTACTS: { label: string; href: string; icon: LucideIcon }[] = [
@@ -77,64 +77,22 @@ export function QuickMenuLinks({
 }
 
 /** Header button that opens on hover, and on click for touch and keyboard. */
-export function QuickMenu({ onOpen }: { onOpen: () => void }) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const hovering = useRef(false);
-
-  useEffect(() => {
-    if (!open) return;
-    function onPointerDown(e: PointerEvent) {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    }
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key !== "Escape") return;
-      if (rootRef.current?.contains(document.activeElement)) {
-        buttonRef.current?.focus();
-      }
-      setOpen(false);
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  function show() {
-    onOpen();
-    setOpen(true);
-  }
+export function QuickMenu() {
+  const { open, setOpen, rootRef, buttonRef, rootHandlers, onButtonClick } =
+    useHoverMenu();
 
   return (
     <div
       ref={rootRef}
       className="relative hidden lg:block"
-      onPointerEnter={(e) => {
-        if (e.pointerType !== "mouse") return;
-        hovering.current = true;
-        show();
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType !== "mouse") return;
-        hovering.current = false;
-        setOpen(false);
-      }}
-      onBlur={(e) => {
-        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
-          setOpen(false);
-        }
-      }}
+      {...rootHandlers}
     >
       <button
         ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls="quick-menu"
-        // Hover has already opened it, so a mouse click must not close it again
-        onClick={() => (open && !hovering.current ? setOpen(false) : show())}
+        onClick={onButtonClick}
         className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[#D91F26] px-4 text-[13px] font-bold text-white shadow-md transition hover:bg-[#B8181E]"
       >
         Menu

@@ -1,5 +1,7 @@
 import { Star } from "lucide-react";
+import { PRODUCTS } from "@/data/catalog";
 import { Container } from "./Container";
+import { Rail } from "./Rail";
 
 const COMMUNITY_REVIEWS = [
   {
@@ -28,6 +30,21 @@ const COMMUNITY_REVIEWS = [
   },
 ];
 
+/** More cards from the reviews on the products, one per customer. */
+const PRODUCT_REVIEWS = PRODUCTS.flatMap((product) =>
+  product.reviews.map((review) => ({
+    quote: review.comment,
+    name: review.author,
+    location: review.location,
+    tag: review.fit,
+    item: product.name,
+  }))
+);
+
+const REVIEWS = [...COMMUNITY_REVIEWS, ...PRODUCT_REVIEWS]
+  .filter((rev, i, all) => all.findIndex((r) => r.name === rev.name) === i)
+  .slice(0, 9);
+
 export function ReviewsSection() {
   return (
     <section
@@ -35,30 +52,34 @@ export function ReviewsSection() {
       className="border-t border-[#E8E8EC] bg-[#FAFAFC] py-16"
     >
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <Rail
+          label="reviews"
+          headerClassName="mb-8 flex flex-wrap items-end justify-between gap-4"
+          heading={
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
-              Social Proof &amp; Fit Confidence
+              Customer Reviews
             </p>
             <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#141416]">
-              Loved by Global Shoppers
+              What Our Customers Say
             </h2>
           </div>
+          }
+          actions={
           <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#141416]">
             <div className="flex text-[#F59E0B]">
               {[1, 2, 3, 4, 5].map((n) => (
                 <Star key={n} className="h-4 w-4 fill-current" />
               ))}
             </div>
-            <span>4.8 / 5.0 average across featured edit</span>
+            <span>4.8 out of 5 average rating</span>
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {COMMUNITY_REVIEWS.map((rev) => (
+          }
+        >
+          {REVIEWS.map((rev) => (
             <div
               key={rev.name}
-              className="flex flex-col justify-between rounded-2xl border border-[#E8E8EC] bg-white p-6"
+              className="flex w-[85%] shrink-0 snap-start flex-col justify-between sm:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)] rounded-2xl border border-[#E8E8EC] bg-white p-6"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -88,7 +109,7 @@ export function ReviewsSection() {
               </div>
             </div>
           ))}
-        </div>
+        </Rail>
       </Container>
     </section>
   );

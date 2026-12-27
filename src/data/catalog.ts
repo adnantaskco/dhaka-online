@@ -331,112 +331,6 @@ export const CATEGORIES: {
   { id: "accessories", slug: "accessories", label: "Shoes & Bags", subtitle: "Finishing touches" },
 ];
 
-export interface MegaMenuGroup {
-  id: Exclude<CategoryId, "all">;
-  slug: string;
-  title: string;
-  columns: {
-    heading: string;
-    links: string[];
-  }[];
-  featureTitle: string;
-  featureSubtitle: string;
-  featureImage: string;
-}
-
-export const MEGA_MENUS: MegaMenuGroup[] = [
-  {
-    id: "wedding",
-    slug: "wedding",
-    title: "Wedding & Events",
-    columns: [
-      {
-        heading: "Bridal & Party",
-        links: ["Wedding Dresses", "Evening Gowns", "Carnival", "Vintage Costumes", "Prom & Cocktail"],
-      },
-      {
-        heading: "Fit & Services",
-        links: ["Made-to-Measure", "Custom Fit", "Bridal Heels", "Under $100 Edit"],
-      },
-    ],
-    featureTitle: "Made-to-Measure Bridal",
-    featureSubtitle: "Free custom tailoring on gowns over $120",
-    featureImage: "/images/prod-bridal-lace.jpg",
-  },
-  {
-    id: "women",
-    slug: "women",
-    title: "Women",
-    columns: [
-      {
-        heading: "Apparel",
-        links: ["Blazers", "Trench Coats", "Evening Wear", "Party Wear", "Skating Wear"],
-      },
-      {
-        heading: "Curated Edits",
-        links: ["Workwear Capsule", "Winter Style", "Best Sellers", "New Arrivals"],
-      },
-    ],
-    featureTitle: "The Tailored Edit",
-    featureSubtitle: "Structured silhouettes for work to dinner",
-    featureImage: "/images/prod-women-blazer.jpg",
-  },
-  {
-    id: "men",
-    slug: "men",
-    title: "Men",
-    columns: [
-      {
-        heading: "Clothing",
-        links: ["Hoodies", "Tees", "Polos", "Outerwear", "Pants", "Wool Overshirts"],
-      },
-      {
-        heading: "Occasion",
-        links: ["Smart Casual", "Winter Style", "Wedding Guest", "Travel Essentials"],
-      },
-    ],
-    featureTitle: "Modern Menswear",
-    featureSubtitle: "Breathable natural fabrics & clean cuts",
-    featureImage: "/images/prod-men-jacket.jpg",
-  },
-  {
-    id: "lighting",
-    slug: "lighting",
-    title: "Lighting & Home",
-    columns: [
-      {
-        heading: "Lights & Lighting",
-        links: ["Chandeliers", "Table Lamps", "Outdoor Lighting", "Ambient Lamps"],
-      },
-      {
-        heading: "Home & Living",
-        links: ["Home Textiles", "Kitchen & Dining", "Storage", "Slipcover", "Home Decor"],
-      },
-    ],
-    featureTitle: "Architectural Glow",
-    featureSubtitle: "Warm brass & frosted glass fixtures up to 45% off",
-    featureImage: "/images/prod-pendant-light.jpg",
-  },
-  {
-    id: "accessories",
-    slug: "accessories",
-    title: "Shoes & Bags",
-    columns: [
-      {
-        heading: "Footwear",
-        links: ["Women's Shoes", "Men's Shoes", "Women's Boots", "Men's Leather Shoes"],
-      },
-      {
-        heading: "Bags & Accents",
-        links: ["Bags", "Crossbody Bags", "Jewelry", "Accessories"],
-      },
-    ],
-    featureTitle: "Event Accessories",
-    featureSubtitle: "Handpicked leather crossbody bags & accents",
-    featureImage: "/images/prod-handbag.jpg",
-  },
-];
-
 export const PRODUCTS: Product[] = [
   {
     id: "silk-cowl-maxi",
@@ -1995,9 +1889,9 @@ export interface CategoryPageConfig {
 export const CATEGORY_PAGES: Record<string, CategoryPageConfig> = {
   all: {
     slug: "all",
-    title: "All Curated Products",
+    title: "All Products",
     parentBreadcrumb: "Shop",
-    description: "Explore every category across fashion, custom bridal, lighting, and accessories.",
+    description: "Electronics, fashion, beauty, home, sports and more, all in one place.",
     circles: TOP_CATEGORY_TILES.map((t) => ({
       label: t.label,
       image: t.image,
@@ -2113,7 +2007,7 @@ export const CATEGORY_PAGES: Record<string, CategoryPageConfig> = {
     slug: "electronics",
     title: "Electronics",
     parentBreadcrumb: "Tech",
-    description: "Headphones, laptops, phones, keyboards and mice.",
+    description: "Phones, headphones, laptops, cameras, gaming gear and more.",
     circles: [
       { label: "Headphones", image: "/images/ele-headphones-premium.jpg", subFilter: "Headphones" },
       { label: "Laptops", image: "/images/ele-laptop.jpg", subFilter: "Laptops" },
@@ -2134,30 +2028,6 @@ export const CATEGORY_PAGES: Record<string, CategoryPageConfig> = {
       { label: "Fishing", image: "/images/market/frog-lure-fishing-bait.jpg", subFilter: "Fishing" },
     ],
     matcher: (p) => p.category === "sports",
-  },
-  "flash-sale": {
-    slug: "flash-sale",
-    title: "Flash Sale Deals",
-    parentBreadcrumb: "Promotions",
-    description: "Limited-time markdowns up to 55% off across fashion, home, cosmetics and electronics.",
-    circles: TOP_CATEGORY_TILES.map((t) => ({
-      label: t.label,
-      image: t.image,
-      targetSlug: t.slug,
-    })),
-    matcher: (p) => Boolean(p.isFlashSale) || p.tags.includes("flash"),
-  },
-  "special-offers": {
-    slug: "special-offers",
-    title: "Special Offers",
-    parentBreadcrumb: "Promotions",
-    description: "Everything that is half price or less right now.",
-    circles: TOP_CATEGORY_TILES.map((t) => ({
-      label: t.label,
-      image: t.image,
-      targetSlug: t.slug,
-    })),
-    matcher: (p) => p.price <= p.originalPrice / 2,
   },
   "new-arrivals": {
     slug: "new-arrivals",

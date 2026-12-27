@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { CategoryStrip } from "@/components/CategoryStrip";
-import { MensStylesSection } from "@/components/MensStylesSection";
+import { LifeStylesSection } from "@/components/MensStylesSection";
 import { WeddingOccasionSection } from "@/components/WeddingOccasionSection";
 import { HomeLivingSection } from "@/components/HomeLivingSection";
 import { ShoesAccessoriesSection } from "@/components/ShoesAccessoriesSection";
@@ -11,7 +11,7 @@ import { DiscoverMoreSection } from "@/components/DiscoverMoreSection";
 import { FeatureSection } from "@/components/FeatureSection";
 import { FeaturedProductsSection } from "@/components/FeaturedProductsSection";
 import { FlashDealsSection } from "@/components/FlashDealsSection";
-import { BridalSpotlightSection } from "@/components/BridalSpotlightSection";
+import { SingleSection } from "@/components/BridalSpotlightSection";
 import { DualSpotlightsSection } from "@/components/DualSpotlightsSection";
 import { JustForYouSection } from "@/components/JustForYouSection";
 import { ProductTabsSection } from "@/components/ProductTabsSection";
@@ -37,14 +37,14 @@ export default function Home() {
       <FlashDealsSection />
       
 
-      {/* 4. Men's Styles */}
-      <MensStylesSection />
+      {/* 4. Lifestyle */}
+      <LifeStylesSection />
 
       {/* Featured Products */}
       <FeaturedProductsSection />
 
       {/* 5. Wedding & Occasion */}
-      <WeddingOccasionSection />
+      {/* <WeddingOccasionSection /> */}
 
       {/* 6. Home & Living */}
       <HomeLivingSection />
@@ -67,8 +67,8 @@ export default function Home() {
       {/* 11. Flash Deals */}
       
       <JustForYouSection />
-      {/* 12. Bridal & Events Spotlight */}
-      <BridalSpotlightSection />
+      {/* 12. Single image banner */}
+      <SingleSection />
 
       {/* 13. Lighting & Evening Banners */}
       <DualSpotlightsSection />

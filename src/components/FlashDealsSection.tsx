@@ -1,33 +1,11 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Clock, ChevronRight } from "lucide-react";
-import { PRODUCTS, mixByCategory } from "@/data/catalog";
+import { FLASH_SALE } from "@/data/offers";
 import { Container } from "./Container";
+import { FlashCountdown } from "./FlashCountdown";
 import { ProductRail } from "./ProductRail";
 
-const FLASH_PRODUCTS = mixByCategory(
-  PRODUCTS.filter((p) => p.isFlashSale)
-).slice(0, 20);
-
 export function FlashDealsSection() {
-  const [secondsLeft, setSecondsLeft] = useState(6 * 3600 + 42 * 60 + 18);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSecondsLeft((s) => (s > 0 ? s - 1 : 6 * 3600));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const hours = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
-  const minutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(
-    2,
-    "0"
-  );
-  const seconds = String(secondsLeft % 60).padStart(2, "0");
-
   return (
     <section
       id="flash-deals"
@@ -36,7 +14,7 @@ export function FlashDealsSection() {
       <Container>
         {/* Six whole cards from lg up; below that, negative margins let cards run to the screen edge */}
         <ProductRail
-          products={FLASH_PRODUCTS}
+          products={FLASH_SALE.products.slice(0, 20)}
           label="flash deals"
           showFlashProgress
           headerClassName="flex flex-wrap items-end justify-between gap-4 mb-7"
@@ -58,23 +36,15 @@ export function FlashDealsSection() {
               <div className="inline-flex items-center gap-3 rounded-full border border-[#E8E8EC] bg-white px-4 py-2 shadow-xs">
                 <Clock className="h-4 w-4 text-[#E61938]" />
                 <span className="text-xs font-medium text-[#63636B]">Ends in</span>
-                <div className="flex items-center gap-1 font-mono text-xs font-bold text-[#141416]">
-                  <span className="rounded bg-[#141416] px-1.5 py-0.5 text-white">
-                    {hours}
-                  </span>
-                  <span>:</span>
-                  <span className="rounded bg-[#141416] px-1.5 py-0.5 text-white">
-                    {minutes}
-                  </span>
-                  <span>:</span>
-                  <span className="rounded bg-[#E61938] px-1.5 py-0.5 text-white">
-                    {seconds}
-                  </span>
-                </div>
+                <FlashCountdown
+                  className="text-xs font-bold text-[#141416]"
+                  boxClassName="rounded bg-[#141416] px-1.5 py-0.5 text-white"
+                  lastBoxClassName="rounded bg-[#E61938] px-1.5 py-0.5 text-white"
+                />
               </div>
 
               <Link
-                href="/category/flash-sale"
+                href="/flash-sale"
                 className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#141416] hover:text-[#D91F26]"
               >
                 View all <ChevronRight className="h-3.5 w-3.5" />

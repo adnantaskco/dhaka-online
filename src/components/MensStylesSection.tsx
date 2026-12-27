@@ -16,59 +16,59 @@ interface StyleCardItem {
 
 const LEFT_CAROUSEL_SLIDES: StyleCardItem[] = [
   {
-    id: "hoodies",
-    label: "HOODIES",
-    image: "/images/mens-banner-hoodies-v2.jpg",
-    objectPosition: "object-[50%_38%]",
-    href: "/category/men?sub=Hoodies",
+    id: "watches",
+    label: "WATCHES",
+    image: "/images/life-watch.jpg",
+    objectPosition: "object-[48%_50%]",
+    href: "/category/accessories",
   },
   {
-    id: "shirts",
-    label: "OVERSHIRTS",
-    image: "/images/mens-banner-shirts-v2.jpg",
-    objectPosition: "object-center",
-    href: "/category/men?sub=Wool%20Overshirts",
+    id: "headphones",
+    label: "HEADPHONES",
+    image: "/images/life-headphone.jpg",
+    objectPosition: "object-[50%_65%]",
+    href: "/category/electronics?sub=Headphones",
   },
   {
-    id: "essentials-edit",
-    label: "MENS EDIT",
-    image: "/images/mens-style-pants.jpg",
-    objectPosition: "object-center",
-    href: "/category/men",
+    id: "bags",
+    label: "BAGS",
+    image: "/images/sa-bags.jpg",
+    objectPosition: "object-[50%_60%]",
+    href: "/category/accessories?sub=Bags",
   },
 ];
 
 const MIDDLE_CARDS: StyleCardItem[] = [
   {
-    id: "tees",
-    label: "TEES",
-    image: "/images/mens-banner-tees-v2.jpg",
+    id: "mobiles",
+    label: "MOBILES",
+    image: "/images/life-mobile.jpg",
     objectPosition: "object-center",
-    href: "/category/men?sub=Tees",
+    href: "/category/electronics?sub=Phones",
   },
   {
-    id: "polos",
-    label: "POLOS",
-    image: "/images/mens-banner-polos-v2.jpg",
-    objectPosition: "object-[50%_45%]",
-    href: "/category/men?sub=Polos",
+    id: "laptops",
+    label: "LAPTOPS",
+    image: "/images/life-laptop.jpg",
+    objectPosition: "object-[50%_55%]",
+    href: "/category/electronics?sub=Laptops",
   },
 ];
 
 const RIGHT_CARDS: StyleCardItem[] = [
   {
-    id: "outerwear",
-    label: "OUTERWEAR",
-    image: "/images/mens-banner-knitwear-v2.jpg",
+    id: "speakers",
+    label: "SPEAKERS",
+    image: "/images/life-speaker.jpg",
     objectPosition: "object-center",
-    href: "/category/men?sub=Outerwear",
+    href: "/category/electronics?sub=Speakers",
   },
   {
-    id: "pants",
-    label: "PANTS",
-    image: "/images/mens-banner-pants-v2.jpg",
-    objectPosition: "object-[50%_58%]",
-    href: "/category/men?sub=Pants",
+    id: "gaming",
+    label: "GAMING",
+    image: "/images/life-gaming.jpg",
+    objectPosition: "object-center",
+    href: "/category/electronics?sub=Gaming",
   },
 ];
 
@@ -95,7 +95,7 @@ function StyleTile({ item, sizes }: { item: StyleCardItem; sizes: string }) {
   );
 }
 
-export function MensStylesSection() {
+export function LifeStylesSection() {
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -111,17 +111,17 @@ export function MensStylesSection() {
 
   return (
     <section
-      id="mens-styles"
-      aria-label="Men's Styles"
+      id="life-styles"
+      aria-label="Lifestyle"
       className="py-8"
     >
       <Container>
         <div className="mb-4 flex items-end justify-between">
           <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-[#141416]">
-            Men&apos;s Styles
+            Life&apos;s Styles
           </h2>
           <Link
-            href="/category/men"
+            href="/category/all"
             className="text-xs font-semibold text-[#555555] hover:text-[#D91F26] inline-flex items-center gap-0.5"
           >
             View all <ChevronRight className="h-3.5 w-3.5" />
@@ -164,7 +164,7 @@ export function MensStylesSection() {
                     LEFT_CAROUSEL_SLIDES.length
                 )
               }
-              aria-label="Previous Men's Styles slide"
+              aria-label="Previous Lifestyle slide"
               className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/35 text-white opacity-0 pointer-coarse:opacity-100 focus-visible:opacity-100 backdrop-blur-[2px] transition hover:bg-black/60 group-hover:opacity-100 cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -174,7 +174,7 @@ export function MensStylesSection() {
               onClick={() =>
                 setSlideIdx((i) => (i + 1) % LEFT_CAROUSEL_SLIDES.length)
               }
-              aria-label="Next Men's Styles slide"
+              aria-label="Next Lifestyle slide"
               className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/35 text-white opacity-0 pointer-coarse:opacity-100 focus-visible:opacity-100 backdrop-blur-[2px] transition hover:bg-black/60 group-hover:opacity-100 cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
@@ -183,7 +183,7 @@ export function MensStylesSection() {
             <div
               className="absolute bottom-5 right-4 z-10 flex items-center gap-1.5"
               role="tablist"
-              aria-label="Men's Styles slides"
+              aria-label="Lifestyle slides"
             >
               {LEFT_CAROUSEL_SLIDES.map((slide, idx) => (
                 <button

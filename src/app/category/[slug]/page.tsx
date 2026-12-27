@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { ALL_CATEGORY_SLUGS, getCategoryConfig } from "@/data/catalog";
 import { CategoryListingClient } from "@/components/CategoryListingClient";
+import { CategorySkeleton } from "@/components/CategorySkeleton";
+import { Header } from "@/components/Header";
 
 export function generateStaticParams() {
   return ALL_CATEGORY_SLUGS.map((slug) => ({ slug }));
@@ -50,9 +52,10 @@ export default function CategoryPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center text-sm text-[#666666]">
-          Loading products...
-        </div>
+        <>
+          <Header />
+          <CategorySkeleton />
+        </>
       }
     >
       <CategoryPageContent params={params} searchParams={searchParams} />

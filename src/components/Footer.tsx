@@ -17,7 +17,7 @@ const SHOP_LINKS = [
 
 const CARE_LINKS = [
   { label: "All Products", href: "/category/all" },
-  { label: "Flash Sale", href: "/category/flash-sale" },
+  { label: "Flash Sale", href: "/flash-sale" },
   { label: "Best Sellers", href: "/category/best-sellers" },
   { label: "New Arrivals", href: "/category/new-arrivals" },
 ];

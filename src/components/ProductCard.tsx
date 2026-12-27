@@ -111,7 +111,7 @@ export function ProductCard({
       )}
 
       {/* Optional Flash Deal Progress Bar */}
-      {showFlashProgress && product.claimedPercent && (
+      {/* {showFlashProgress && product.claimedPercent && (
         <div className="mt-2.5">
           <div className="h-1 w-full overflow-hidden rounded-full bg-[#ECECF0]">
             <div
@@ -120,7 +120,7 @@ export function ProductCard({
             />
           </div>
         </div>
-      )}
+      )} */}
     </article>
   );
 }
