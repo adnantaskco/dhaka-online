@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { HeroSection } from "@/components/HeroSection";
 import { CategoryStrip } from "@/components/CategoryStrip";
-import { LifeStylesSection } from "@/components/MensStylesSection";
+import { LifeStylesSection } from "@/components/lifeStylesSection";
 import { WeddingOccasionSection } from "@/components/WeddingOccasionSection";
 import { HomeLivingSection } from "@/components/HomeLivingSection";
 import { ShoesAccessoriesSection } from "@/components/ShoesAccessoriesSection";
@@ -11,7 +11,7 @@ import { DiscoverMoreSection } from "@/components/DiscoverMoreSection";
 import { FeatureSection } from "@/components/FeatureSection";
 import { FeaturedProductsSection } from "@/components/FeaturedProductsSection";
 import { FlashDealsSection } from "@/components/FlashDealsSection";
-import { SingleSection } from "@/components/BridalSpotlightSection";
+import { SingleSection } from "@/components/singlebannerSection";
 import { DualSpotlightsSection } from "@/components/DualSpotlightsSection";
 import { JustForYouSection } from "@/components/JustForYouSection";
 import { ProductTabsSection } from "@/components/ProductTabsSection";
