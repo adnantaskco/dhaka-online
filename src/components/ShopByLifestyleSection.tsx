@@ -52,17 +52,17 @@ export function ShopByLifestyleSection({
       <Container>
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#E61938]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
               Streamlined Discovery
             </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#141416]">
+            <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-ink">
               Shop by Lifestyle
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onSelectCategory("all")}
-            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-[#141416] hover:text-[#E61938] transition cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-brand transition cursor-pointer"
           >
             View all categories <ArrowRight className="h-4 w-4" />
           </button>

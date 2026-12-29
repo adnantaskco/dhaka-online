@@ -42,11 +42,11 @@ export function FeatureSection() {
               key={title}
               className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5 lg:px-6 lg:first:pl-0 lg:last:pr-0"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FDECEC] text-[#D91F26]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h3 className="text-[14px] sm:text-[15px] font-bold leading-snug text-[#141416]">
+                <h3 className="text-[14px] sm:text-[15px] font-bold leading-snug text-ink">
                   {title}
                 </h3>
                 <p className="mt-0.5 text-[12.5px] sm:text-[13px] leading-snug text-[#63636B]">

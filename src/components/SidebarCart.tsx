@@ -34,11 +34,11 @@ export function SidebarCart({
         count === 0 ? "hidden lg:flex" : "flex"
       }`}
     >
-      <span className="flex flex-col items-center gap-1 bg-[#141416] px-1 py-2 text-[11px] font-semibold lg:py-2.5 lg:text-xs">
+      <span className="flex flex-col items-center gap-1 bg-ink px-1 py-2 text-[11px] font-semibold lg:py-2.5 lg:text-xs">
         <ShoppingBag className="h-4 w-4 lg:h-5 lg:w-5" />
         {items}
       </span>
-      <span className="bg-[#D91F26] px-1 py-1.5 text-[11px] font-bold lg:text-xs">
+      <span className="bg-brand px-1 py-1.5 text-[11px] font-bold lg:text-xs">
         {price}
       </span>
     </button>

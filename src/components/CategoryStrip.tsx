@@ -32,7 +32,7 @@ export function CategoryStrip() {
                 />
               </span>
 
-              <span className="mt-2.5 line-clamp-2 max-w-[136px] text-[13px] sm:text-[14px] leading-[1.28] tracking-[-0.01em] font-normal text-[#141416] transition-colors group-hover:text-[#D91F26]">
+              <span className="mt-2.5 line-clamp-2 max-w-[136px] text-[13px] sm:text-[14px] leading-[1.28] tracking-[-0.01em] font-normal text-ink transition-colors group-hover:text-brand">
                 {tile.label}
               </span>
             </Link>

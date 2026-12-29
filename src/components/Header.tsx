@@ -115,7 +115,7 @@ export function Header({ activeSlug }: HeaderProps) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden rounded p-1.5 text-[#141416] hover:bg-[#F5F5F7] cursor-pointer"
+              className="lg:hidden rounded p-1.5 text-ink hover:bg-[#F5F5F7] cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? (
@@ -125,7 +125,7 @@ export function Header({ activeSlug }: HeaderProps) {
               )}
             </button>
 
-            <Link href="/" aria-label="Dhaka Online home" className="py-1">
+            <Link href="/" aria-label="OnlineDhaka home" className="py-1">
               <BrandLogo size="lg" />
             </Link>
           </div>
@@ -138,7 +138,7 @@ export function Header({ activeSlug }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => setAppPopoverOpen((o) => !o)}
-                className="inline-flex items-center gap-2 text-left transition hover:text-[#D91F26] cursor-pointer"
+                className="inline-flex items-center gap-2 text-left transition hover:text-brand cursor-pointer"
               >
                 <Smartphone className="h-[22px] w-[22px] stroke-[1.4] shrink-0" />
                 <span className="flex flex-col text-[11.5px] leading-[1.2] font-normal">
@@ -149,10 +149,10 @@ export function Header({ activeSlug }: HeaderProps) {
 
               {appPopoverOpen && (
                 <div className="absolute right-0 mt-2 w-56 rounded-[3px] border border-[#E5E5E5] bg-white p-4 text-center shadow-xl z-50">
-                  <div className="mx-auto flex h-24 w-24 items-center justify-center rounded border border-[#EAEAEA] bg-[#FAFAFA] text-[#141416]">
+                  <div className="mx-auto flex h-24 w-24 items-center justify-center rounded border border-[#EAEAEA] bg-[#FAFAFA] text-ink">
                     <QrCode className="h-16 w-16 stroke-[1.2]" />
                   </div>
-                  <p className="mt-3 text-xs font-semibold text-[#141416]">
+                  <p className="mt-3 text-xs font-semibold text-ink">
                     Scan to get the App
                   </p>
                   <p className="mt-1 text-[11px] text-[#63636B]">
@@ -166,7 +166,7 @@ export function Header({ activeSlug }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => setCurrencyOpen((o) => !o)}
-                className="inline-flex items-center gap-1.5 text-[12px] font-normal tracking-tight text-[#1A1A1A] transition hover:text-[#D91F26] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[12px] font-normal tracking-tight text-[#1A1A1A] transition hover:text-brand cursor-pointer"
                 aria-label="Select language and currency"
               >
                 <RegionFlag code={currency} />
@@ -192,7 +192,7 @@ export function Header({ activeSlug }: HeaderProps) {
                         }}
                         className={`flex w-full items-center justify-between px-2.5 py-2 text-xs transition cursor-pointer ${
                           currency === code
-                            ? "bg-[#F5F5F7] font-semibold text-[#D91F26]"
+                            ? "bg-[#F5F5F7] font-semibold text-brand"
                             : "hover:bg-[#F5F5F7]"
                         }`}
                       >
@@ -214,7 +214,7 @@ export function Header({ activeSlug }: HeaderProps) {
               type="button"
               onClick={() => setSignInOpen(true)}
               aria-label={signedInEmail ? "Account" : "Sign in"}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-medium text-[#1A1A1A] transition hover:text-[#D91F26] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-medium text-[#1A1A1A] transition hover:text-brand cursor-pointer"
             >
               <User className="h-[20px] w-[20px] stroke-[1.4]" />
               <span className="md:hidden lg:inline">
@@ -225,13 +225,13 @@ export function Header({ activeSlug }: HeaderProps) {
             <button
               type="button"
               onClick={openCart}
-              className="relative inline-flex items-center gap-1.5 pointer-coarse:py-2 text-[12px] font-medium text-[#1A1A1A] transition hover:text-[#D91F26] cursor-pointer"
+              className="relative inline-flex items-center gap-1.5 pointer-coarse:py-2 text-[12px] font-medium text-[#1A1A1A] transition hover:text-brand cursor-pointer"
               aria-label="Open shopping cart"
             >
               <span className="relative">
                 <ShoppingCart className="h-[21px] w-[21px] stroke-[1.45]" />
                 {cartCount > 0 && (
-                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#D91F26] px-1 text-[9px] font-bold text-white leading-none">
+                  <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[9px] font-bold text-white leading-none">
                     {cartCount}
                   </span>
                 )}
@@ -263,8 +263,8 @@ export function Header({ activeSlug }: HeaderProps) {
                   aria-current={activeSlug === slug ? "page" : undefined}
                   className={`shrink-0 whitespace-nowrap text-[12.5px] transition xl:text-[13.5px] ${
                     activeSlug === slug
-                      ? "font-semibold text-[#D91F26]"
-                      : "font-medium text-[#222222] hover:text-[#D91F26]"
+                      ? "font-semibold text-brand"
+                      : "font-medium text-[#222222] hover:text-brand"
                   }`}
                 >
                   {label.replace("'s Fashion", "")}
@@ -273,16 +273,16 @@ export function Header({ activeSlug }: HeaderProps) {
             </div>
             <Link
               href="/category/new-arrivals"
-              className="hidden shrink-0 whitespace-nowrap text-[13.5px] font-medium text-[#222222] transition hover:text-[#D91F26] min-[1400px]:block"
+              className="hidden shrink-0 whitespace-nowrap text-[13.5px] font-medium text-[#222222] transition hover:text-brand min-[1400px]:block"
             >
               New Arrivals
             </Link>
             <Link
               href="/special-offers"
               aria-current={activeSlug === "special-offers" ? "page" : undefined}
-              className={`hidden shrink-0 whitespace-nowrap text-[13.5px] transition hover:text-[#D91F26] xl:block ${
+              className={`hidden shrink-0 whitespace-nowrap text-[13.5px] transition hover:text-brand xl:block ${
                 activeSlug === "special-offers"
-                  ? "font-semibold text-[#D91F26]"
+                  ? "font-semibold text-brand"
                   : "font-medium text-[#222222]"
               }`}
             >
@@ -291,7 +291,7 @@ export function Header({ activeSlug }: HeaderProps) {
             <Link
               href="/flash-sale"
               aria-current={activeSlug === "flash-sale" ? "page" : undefined}
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[12.5px] font-bold text-[#D91F26] transition hover:text-[#B8181E] xl:text-[13.5px]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[12.5px] font-bold text-brand transition hover:text-brand-dark xl:text-[13.5px]"
             >
               <Zap className="h-4 w-4 fill-current" />
               Flash Sale
@@ -305,7 +305,7 @@ export function Header({ activeSlug }: HeaderProps) {
             <div className="grid grid-cols-2 gap-2">
               <QuickMenuLinks
                 onSelect={() => setMobileMenuOpen(false)}
-                itemClassName="flex items-center gap-2 rounded-[2px] bg-[#FDF0F0] px-3 py-2.5 text-xs font-semibold text-[#141416]"
+                itemClassName="flex items-center gap-2 rounded-[2px] bg-brand-soft px-3 py-2.5 text-xs font-semibold text-ink"
               />
             </div>
             <div>
@@ -318,9 +318,9 @@ export function Header({ activeSlug }: HeaderProps) {
                     key={slug}
                     href={`/category/${slug}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2.5 rounded-[2px] border border-[#EAEAEA] px-3 py-3 text-xs font-semibold text-[#141416] hover:border-[#D91F26]"
+                    className="flex items-center gap-2.5 rounded-[2px] border border-[#EAEAEA] px-3 py-3 text-xs font-semibold text-ink hover:border-brand"
                   >
-                    <Icon className="h-[18px] w-[18px] shrink-0 stroke-[1.7] text-[#D91F26]" />
+                    <Icon className="h-[18px] w-[18px] shrink-0 stroke-[1.7] text-brand" />
                     {label}
                   </Link>
                 ))}
@@ -334,7 +334,7 @@ export function Header({ activeSlug }: HeaderProps) {
                     key={slug}
                     href={`/category/${slug}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-full border border-[#E0E0E4] px-3.5 py-2 text-xs font-medium text-[#222222] hover:border-[#D91F26]"
+                    className="rounded-full border border-[#E0E0E4] px-3.5 py-2 text-xs font-medium text-[#222222] hover:border-brand"
                   >
                     {label}
                   </Link>
@@ -352,7 +352,7 @@ export function Header({ activeSlug }: HeaderProps) {
                     key={tile.id}
                     href={`/category/${tile.slug}`}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-2 rounded-[2px] border border-[#F0F0F2] px-2 py-1.5 text-xs font-medium text-[#222222] hover:border-[#D91F26]"
+                    className="flex items-center gap-2 rounded-[2px] border border-[#F0F0F2] px-2 py-1.5 text-xs font-medium text-[#222222] hover:border-brand"
                   >
                     <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full bg-[#F5F5F7]">
                       <Image
@@ -384,7 +384,7 @@ export function Header({ activeSlug }: HeaderProps) {
                     aria-pressed={currency === code}
                     className={`inline-flex items-center justify-center gap-1.5 rounded-[2px] border py-2.5 text-xs cursor-pointer ${
                       currency === code
-                        ? "border-[#D91F26] font-semibold text-[#D91F26]"
+                        ? "border-brand font-semibold text-brand"
                         : "border-[#EAEAEA] text-[#222222]"
                     }`}
                   >
@@ -399,7 +399,7 @@ export function Header({ activeSlug }: HeaderProps) {
                   setMobileMenuOpen(false);
                   setSignInOpen(true);
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-[2px] border border-[#141416] py-2.5 text-xs font-semibold text-[#141416] cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-[2px] border border-ink py-2.5 text-xs font-semibold text-ink cursor-pointer"
               >
                 <User className="h-4 w-4" />
                 {signedInEmail ? "Account" : "Sign In / Register"}
@@ -425,7 +425,7 @@ export function Header({ activeSlug }: HeaderProps) {
             <button
               type="button"
               onClick={() => setSignInOpen(false)}
-              className="absolute right-4 top-4 text-[#63636B] hover:text-[#141416] cursor-pointer"
+              className="absolute right-4 top-4 text-[#63636B] hover:text-ink cursor-pointer"
               aria-label="Close sign in dialog"
             >
               <X className="h-4 w-4" />
@@ -433,7 +433,7 @@ export function Header({ activeSlug }: HeaderProps) {
             <BrandLogo size="md" />
             {signedInEmail ? (
               <div className="mt-5 space-y-3">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#0F766E]">
+                <div className="flex items-center gap-2 text-sm font-semibold text-brand">
                   <Check className="h-4 w-4" />
                   <span>Signed in as {signedInEmail}</span>
                 </div>
@@ -446,7 +446,7 @@ export function Header({ activeSlug }: HeaderProps) {
                     setSignedInEmail(null);
                     setSignInOpen(false);
                   }}
-                  className="w-full rounded-[2px] border border-[#141416] py-2.5 text-xs font-semibold text-[#141416] hover:bg-[#F5F5F7] cursor-pointer"
+                  className="w-full rounded-[2px] border border-ink py-2.5 text-xs font-semibold text-ink hover:bg-[#F5F5F7] cursor-pointer"
                 >
                   Sign Out
                 </button>
@@ -462,7 +462,7 @@ export function Header({ activeSlug }: HeaderProps) {
                 }}
                 className="mt-5 space-y-3"
               >
-                <h3 className="text-base font-bold text-[#141416]">
+                <h3 className="text-base font-bold text-ink">
                   Sign In / Register
                 </h3>
                 <p className="text-xs text-[#63636B]">
@@ -475,11 +475,11 @@ export function Header({ activeSlug }: HeaderProps) {
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-[2px] border border-[#CCCCCC] px-3 py-2.5 text-sm focus:border-[#141416] focus:outline-none"
+                  className="w-full rounded-[2px] border border-[#CCCCCC] px-3 py-2.5 text-sm focus:border-ink focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="w-full rounded-[2px] bg-[#D91F26] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#B8181E] cursor-pointer"
+                  className="w-full rounded-[2px] bg-brand py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand-dark cursor-pointer"
                 >
                   Continue
                 </button>

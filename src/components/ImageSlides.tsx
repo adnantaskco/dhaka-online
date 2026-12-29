@@ -76,7 +76,7 @@ export function ImageSlides({
         ))}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
 
-        <span className="absolute bottom-3 left-2.5 min-[375px]:bottom-4 min-[375px]:left-4 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-white px-3 min-[375px]:px-4 py-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.02em] text-[#141416] shadow-sm transition group-hover:bg-[#141416] group-hover:text-white">
+        <span className="absolute bottom-3 left-2.5 min-[375px]:bottom-4 min-[375px]:left-4 inline-flex items-center gap-0.5 whitespace-nowrap rounded-full bg-white px-3 min-[375px]:px-4 py-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.02em] text-ink shadow-sm transition group-hover:bg-ink group-hover:text-white">
           <span>{active.label}</span>
           <ChevronRight className="h-3.5 w-3.5 stroke-[2.6]" />
         </span>

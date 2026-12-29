@@ -14,9 +14,9 @@ export function NewsletterSection() {
       className="py-16"
     >
       <Container>
-        <div className="rounded-[28px] bg-[#141416] px-6 py-12 sm:px-14 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="rounded-[28px] bg-ink px-6 py-12 sm:px-14 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-lg">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF8C9B]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-light">
               <Sparkles className="h-3.5 w-3.5" /> Member Perks
             </span>
             <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">
@@ -29,7 +29,7 @@ export function NewsletterSection() {
           </div>
 
           {submitted ? (
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#0F766E] px-6 py-3.5 text-sm font-semibold text-white">
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white">
               <Check className="h-4 w-4" />
               <span>You&apos;re in! Use code LIGHT15 at checkout.</span>
             </div>
@@ -51,7 +51,7 @@ export function NewsletterSection() {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-[#E61938] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#c4122e] cursor-pointer"
+                className="shrink-0 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white transition hover:bg-brand-dark cursor-pointer"
               >
                 Unlock 15% Off
               </button>

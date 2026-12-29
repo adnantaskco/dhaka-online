@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Container } from "./Container";
-import { BrandLogo } from "./BrandLogo";
+import { BrandLogoFull } from "./BrandLogo";
 import { useShop } from "./ShopProvider";
 
 const SHOP_LINKS = [
@@ -36,10 +36,10 @@ export function Footer() {
   const { currency } = useShop();
 
   return (
-    <footer className="bg-[#141416] text-white border-t border-white/10">
+    <footer className="bg-ink text-white border-t border-white/10">
       <Container className="py-14 grid grid-cols-2 md:grid-cols-12 gap-8">
         <div className="col-span-2 md:col-span-4 space-y-4">
-          <BrandLogo variant="light" />
+          <BrandLogoFull />
           <p className="max-w-xs text-xs leading-relaxed text-white/60">
             Global direct-to-consumer lifestyle platform — reimagined for
             clarity, custom-fit confidence, and transparent international
@@ -93,7 +93,7 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <Container className="flex flex-col sm:flex-row items-center justify-between gap-2 py-5 text-center text-[11px] text-white/45">
-          <p>© 2026 Dhaka Online. All rights reserved.</p>
+          <p>© 2026 OnlineDhaka. All rights reserved.</p>
           <p>Built with Next.js 16 &amp; Tailwind CSS v4</p>
         </Container>
       </div>

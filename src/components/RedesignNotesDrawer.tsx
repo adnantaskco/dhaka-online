@@ -12,7 +12,7 @@ export function RedesignNotesDrawer() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#141416] px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-black/20 ring-1 ring-white/10 transition hover:bg-[#E61938] cursor-pointer"
+        className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-black/20 ring-1 ring-white/10 transition hover:bg-brand cursor-pointer"
         aria-label="Open Demo Pitch Notes"
       >
         <Sparkles className="h-3.5 w-3.5 text-[#FFD166]" />
@@ -28,10 +28,10 @@ export function RedesignNotesDrawer() {
           <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
             <div className="flex items-start justify-between border-b border-[#E8E8EC] px-6 py-5">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E61938]/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#E61938]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand">
                   Client Presentation
                 </span>
-                <h2 className="mt-2 text-lg font-bold tracking-tight text-[#141416]">
+                <h2 className="mt-2 text-lg font-bold tracking-tight text-ink">
                   LightInTheBox Redesign Pitch
                 </h2>
                 <p className="mt-0.5 text-xs text-[#63636B]">
@@ -41,7 +41,7 @@ export function RedesignNotesDrawer() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-full p-2 text-[#63636B] transition hover:bg-[#F5F5F7] hover:text-[#141416] cursor-pointer"
+                className="rounded-full p-2 text-[#63636B] transition hover:bg-[#F5F5F7] hover:text-ink cursor-pointer"
                 aria-label="Close pitch notes"
               >
                 <X className="h-4 w-4" />
@@ -55,7 +55,7 @@ export function RedesignNotesDrawer() {
                   className="rounded-xl border border-[#E8E8EC] bg-[#FAFAFC] p-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold text-[#141416]">
+                    <h3 className="text-sm font-bold text-ink">
                       {idx + 1}. {note.area}
                     </h3>
                   </div>
@@ -64,27 +64,27 @@ export function RedesignNotesDrawer() {
                     <div className="flex items-start gap-2 text-[#63636B]">
                       <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
                       <p>
-                        <span className="font-semibold text-[#141416]">Before:</span>{" "}
+                        <span className="font-semibold text-ink">Before:</span>{" "}
                         {note.before}
                       </p>
                     </div>
                     <div className="flex items-start gap-2 text-[#32323A]">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
                       <p>
-                        <span className="font-semibold text-[#141416]">After:</span>{" "}
+                        <span className="font-semibold text-ink">After:</span>{" "}
                         {note.after}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center gap-1.5 border-t border-[#E8E8EC] pt-2.5 text-[11px] font-semibold text-[#E61938]">
+                  <div className="mt-3 flex items-center gap-1.5 border-t border-[#E8E8EC] pt-2.5 text-[11px] font-semibold text-brand">
                     <ArrowRight className="h-3 w-3" />
                     <span>{note.impact}</span>
                   </div>
                 </div>
               ))}
 
-              <div className="rounded-xl bg-[#141416] p-4 text-white">
+              <div className="rounded-xl bg-ink p-4 text-white">
                 <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
                   Demo Test Tip
                 </p>

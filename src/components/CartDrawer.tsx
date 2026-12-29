@@ -96,15 +96,15 @@ export function CartDrawer({
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-[#E8E8EC] bg-white px-4 sm:px-6 py-4 [@media(max-height:560px)]:sticky [@media(max-height:560px)]:top-0 [@media(max-height:560px)]:z-10">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="h-5 w-5 text-[#141416]" />
-            <h2 className="text-base font-bold text-[#141416]">
+            <ShoppingBag className="h-5 w-5 text-ink" />
+            <h2 className="text-base font-bold text-ink">
               Your Bag ({items.reduce((s, i) => s + i.quantity, 0)})
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-[#63636B] transition hover:bg-[#F5F5F7] hover:text-[#141416] cursor-pointer"
+            className="rounded-full p-2 text-[#63636B] transition hover:bg-[#F5F5F7] hover:text-ink cursor-pointer"
             aria-label="Close shopping bag"
           >
             <X className="h-4 w-4" />
@@ -116,7 +116,7 @@ export function CartDrawer({
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F5F5F7] text-[#63636B]">
               <ShoppingBag className="h-6 w-6" />
             </div>
-            <h3 className="mt-4 text-base font-bold text-[#141416]">
+            <h3 className="mt-4 text-base font-bold text-ink">
               Your bag is empty
             </h3>
             <p className="mt-1.5 text-xs text-[#63636B] max-w-[240px]">
@@ -126,7 +126,7 @@ export function CartDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 rounded-full bg-[#141416] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#E61938] cursor-pointer"
+              className="mt-5 rounded-full bg-ink px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-brand cursor-pointer"
             >
               Browse Curated Edit
             </button>
@@ -136,10 +136,10 @@ export function CartDrawer({
             {/* Free Shipping Progress */}
             <div className="border-b border-[#E8E8EC] bg-[#FAFAFC] px-4 sm:px-6 py-3">
               <div className="flex items-center justify-between text-xs font-medium">
-                <span className="inline-flex items-center gap-1.5 text-[#141416]">
-                  <Truck className="h-3.5 w-3.5 text-[#0F766E]" />
+                <span className="inline-flex items-center gap-1.5 text-ink">
+                  <Truck className="h-3.5 w-3.5 text-brand" />
                   {unlockedFreeStandard ? (
-                    <span className="text-[#0F766E] font-semibold">
+                    <span className="text-brand font-semibold">
                       Free Standard Shipping unlocked!
                     </span>
                   ) : (
@@ -156,7 +156,7 @@ export function CartDrawer({
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E8E8EC]">
                 <div
-                  className="h-full rounded-full bg-[#0F766E] transition-all duration-500"
+                  className="h-full rounded-full bg-brand transition-all duration-500"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -182,13 +182,13 @@ export function CartDrawer({
                   <div className="flex flex-1 flex-col justify-between min-w-0">
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-sm font-semibold text-[#141416] line-clamp-1">
+                        <h4 className="text-sm font-semibold text-ink line-clamp-1">
                           {item.product.name}
                         </h4>
                         <button
                           type="button"
                           onClick={() => onRemove(item.key)}
-                          className="-m-2 p-2 text-[#868690] hover:text-[#E61938] transition cursor-pointer"
+                          className="-m-2 p-2 text-[#868690] hover:text-brand transition cursor-pointer"
                           aria-label={`Remove ${item.product.name}`}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -197,7 +197,7 @@ export function CartDrawer({
                       <p className="mt-0.5 text-[11px] text-[#63636B]">
                         {[item.color, item.size].filter(Boolean).join(" · ")}
                       </p>
-                      <p className="mt-0.5 text-[10px] font-medium text-[#0F766E]">
+                      <p className="mt-0.5 text-[10px] font-medium text-brand">
                         Arrives {item.product.deliveryWindow}
                       </p>
                     </div>
@@ -207,25 +207,25 @@ export function CartDrawer({
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.key, -1)}
-                          className="p-1.5 pointer-coarse:p-2.5 text-[#55555E] hover:text-[#141416] cursor-pointer"
+                          className="p-1.5 pointer-coarse:p-2.5 text-[#55555E] hover:text-ink cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="h-3 w-3" />
                         </button>
-                        <span className="min-w-[24px] text-center text-xs font-bold text-[#141416]">
+                        <span className="min-w-[24px] text-center text-xs font-bold text-ink">
                           {item.quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.key, 1)}
-                          className="p-1.5 pointer-coarse:p-2.5 text-[#55555E] hover:text-[#141416] cursor-pointer"
+                          className="p-1.5 pointer-coarse:p-2.5 text-[#55555E] hover:text-ink cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
 
-                      <span className="text-sm font-bold text-[#141416]">
+                      <span className="text-sm font-bold text-ink">
                         {formatPrice(
                           item.product.price * item.quantity,
                           currency
@@ -247,15 +247,15 @@ export function CartDrawer({
                     onClick={() => onShippingTierChange("standard")}
                     className={`rounded-xl border p-2.5 text-left text-xs transition cursor-pointer ${
                       shippingTier === "standard"
-                        ? "border-[#141416] bg-white shadow-xs"
+                        ? "border-ink bg-white shadow-xs"
                         : "border-transparent hover:bg-white/60"
                     }`}
                   >
-                    <p className="font-bold text-[#141416]">Standard</p>
+                    <p className="font-bold text-ink">Standard</p>
                     <p className="text-[10px] text-[#63636B]">
                       {SHIPPING_OPTIONS.standard.window}
                     </p>
-                    <p className="mt-1 font-semibold text-[#0F766E]">
+                    <p className="mt-1 font-semibold text-brand">
                       {standardCost === 0
                         ? "Free"
                         : formatPrice(standardCost, currency)}
@@ -266,15 +266,15 @@ export function CartDrawer({
                     onClick={() => onShippingTierChange("express")}
                     className={`rounded-xl border p-2.5 text-left text-xs transition cursor-pointer ${
                       shippingTier === "express"
-                        ? "border-[#141416] bg-white shadow-xs"
+                        ? "border-ink bg-white shadow-xs"
                         : "border-transparent hover:bg-white/60"
                     }`}
                   >
-                    <p className="font-bold text-[#141416]">Express</p>
+                    <p className="font-bold text-ink">Express</p>
                     <p className="text-[10px] text-[#63636B]">
                       {SHIPPING_OPTIONS.express.window}
                     </p>
-                    <p className="mt-1 font-semibold text-[#141416]">
+                    <p className="mt-1 font-semibold text-ink">
                       {formatPrice(SHIPPING_OPTIONS.express.price, currency)}
                     </p>
                   </button>
@@ -292,21 +292,21 @@ export function CartDrawer({
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="Promo code (LIGHT15)"
-                    className="w-full min-w-0 bg-transparent px-2 py-2 text-xs text-[#141416] focus:outline-none"
+                    className="w-full min-w-0 bg-transparent px-2 py-2 text-xs text-ink focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="rounded-full border border-[#141416] px-4 py-2 text-xs font-semibold text-[#141416] transition hover:bg-[#141416] hover:text-white cursor-pointer"
+                  className="rounded-full border border-ink px-4 py-2 text-xs font-semibold text-ink transition hover:bg-ink hover:text-white cursor-pointer"
                 >
                   Apply
                 </button>
               </form>
               {promoError && (
-                <p className="text-[11px] text-[#E61938]">{promoError}</p>
+                <p className="text-[11px] text-brand">{promoError}</p>
               )}
               {promoApplied && (
-                <p className="text-[11px] font-semibold text-[#0F766E]">
+                <p className="text-[11px] font-semibold text-brand">
                   Code LIGHT15 applied — saving 15%!
                 </p>
               )}
@@ -317,7 +317,7 @@ export function CartDrawer({
                   <span>{formatPrice(subtotal, currency)}</span>
                 </div>
                 {promoApplied && (
-                  <div className="flex justify-between text-[#0F766E] font-medium">
+                  <div className="flex justify-between text-brand font-medium">
                     <span>Promo (LIGHT15)</span>
                     <span>-{formatPrice(discount, currency)}</span>
                   </div>
@@ -334,7 +334,7 @@ export function CartDrawer({
                   <span>Estimated Duties & Tax</span>
                   <span>{formatPrice(estimatedTax, currency)}</span>
                 </div>
-                <div className="flex justify-between border-t border-[#E8E8EC] pt-2 text-sm font-extrabold text-[#141416]">
+                <div className="flex justify-between border-t border-[#E8E8EC] pt-2 text-sm font-extrabold text-ink">
                   <span>Total (All-Inclusive)</span>
                   <span>{formatPrice(total, currency)}</span>
                 </div>
@@ -343,13 +343,13 @@ export function CartDrawer({
               <Link
                 href="/checkout"
                 onClick={onClose}
-                className="block w-full rounded-full bg-[#141416] py-3.5 text-center text-sm font-bold text-white shadow-md transition hover:bg-[#E61938]"
+                className="block w-full rounded-full bg-ink py-3.5 text-center text-sm font-bold text-white shadow-md transition hover:bg-brand"
               >
                 Checkout
               </Link>
 
               <p className="flex items-center justify-center gap-1.5 text-[10px] text-[#868690]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#0F766E]" />
+                <ShieldCheck className="h-3.5 w-3.5 text-brand" />
                 <span>Protected by 30-day Buyer Guarantee · Apple Pay / PayPal / Card</span>
               </p>
             </div>

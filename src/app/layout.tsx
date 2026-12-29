@@ -17,9 +17,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Dhaka Online | Fashion, home, beauty and electronics",
+  title: "OnlineDhaka | Fashion, home, beauty and electronics",
   description:
-    "Shop fashion, wedding wear, home and lighting, cosmetics and electronics at Dhaka Online.",
+    "Shop fashion, wedding wear, home and lighting, cosmetics and electronics at OnlineDhaka.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${plusJakarta.variable} ${playfair.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#141416] selection:bg-[#E61938] selection:text-white">
+      <body className="min-h-full flex flex-col bg-white text-ink selection:bg-brand selection:text-white">
         <ShopProvider>{children}</ShopProvider>
       </body>
     </html>

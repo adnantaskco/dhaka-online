@@ -4,25 +4,25 @@ import { Container } from "./Container";
 const TRUST_ITEMS = [
   {
     icon: Truck,
-    iconColor: "text-[#E61938]",
+    iconColor: "text-brand",
     title: "Upfront Delivery Dates",
     subtitle: "No post-checkout surprises",
   },
   {
     icon: Ruler,
-    iconColor: "text-[#0F766E]",
+    iconColor: "text-brand",
     title: "Smart Fit & Custom Sizing",
     subtitle: "Built-in size recommendation",
   },
   {
     icon: RotateCcw,
-    iconColor: "text-[#141416]",
+    iconColor: "text-ink",
     title: "30-Day Easy Returns",
     subtitle: "Simple self-service exchanges",
   },
   {
     icon: ShieldCheck,
-    iconColor: "text-[#0F766E]",
+    iconColor: "text-brand",
     title: "Direct Factory Pricing",
     subtitle: "All-inclusive tax & duties view",
   },
@@ -46,7 +46,7 @@ export function TrustStripSection() {
                   <Icon className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-[#141416]">{item.title}</p>
+                  <p className="text-xs font-bold text-ink">{item.title}</p>
                   <p className="text-[11px] text-[#63636B]">{item.subtitle}</p>
                 </div>
               </div>

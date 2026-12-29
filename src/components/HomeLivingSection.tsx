@@ -82,7 +82,7 @@ function HomeCard({
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/22 via-transparent to-transparent" />
 
       <span
-        className={`absolute bottom-3.5 inline-flex items-center gap-0.5 rounded-full bg-white px-2.5 min-[375px]:px-3.5 sm:px-4 py-1.5 text-[10px] min-[375px]:text-[11px] sm:text-[12.5px] font-bold uppercase tracking-[0.02em] text-[#141416] shadow-sm transition group-hover:bg-[#141416] group-hover:text-white whitespace-nowrap ${
+        className={`absolute bottom-3.5 inline-flex items-center gap-0.5 rounded-full bg-white px-2.5 min-[375px]:px-3.5 sm:px-4 py-1.5 text-[10px] min-[375px]:text-[11px] sm:text-[12.5px] font-bold uppercase tracking-[0.02em] text-ink shadow-sm transition group-hover:bg-ink group-hover:text-white whitespace-nowrap ${
           pillAlign === "center" ? "left-1/2 -translate-x-1/2" : "left-4"
         }`}
       >
@@ -102,12 +102,12 @@ export function HomeLivingSection() {
     >
       <Container>
         <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-[#141416]">
+          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-ink">
             Home &amp; Living
           </h2>
           <Link
             href="/category/lighting"
-            className="text-xs font-semibold text-[#555555] hover:text-[#D91F26] inline-flex items-center gap-0.5"
+            className="text-xs font-semibold text-[#555555] hover:text-brand inline-flex items-center gap-0.5"
           >
             View all <ChevronRight className="h-3.5 w-3.5" />
           </Link>

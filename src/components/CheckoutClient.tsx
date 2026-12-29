@@ -118,7 +118,7 @@ function Totals({
         <dd>{formatPrice(totals.subtotal, currency)}</dd>
       </div>
       {promoApplied && (
-        <div className="flex justify-between font-medium text-[#0F766E]">
+        <div className="flex justify-between font-medium text-brand">
           <dt>Promo ({PROMO_CODE})</dt>
           <dd>-{formatPrice(totals.discount, currency)}</dd>
         </div>
@@ -135,7 +135,7 @@ function Totals({
         <dt>Estimated duties &amp; tax</dt>
         <dd>{formatPrice(totals.tax, currency)}</dd>
       </div>
-      <div className="flex justify-between border-t border-[#E0E0E6] pt-3 text-base font-extrabold text-[#141416]">
+      <div className="flex justify-between border-t border-[#E0E0E6] pt-3 text-base font-extrabold text-ink">
         <dt>Total</dt>
         <dd>{formatPrice(totals.total, currency)}</dd>
       </div>
@@ -164,7 +164,7 @@ function OrderLines({
             />
           </div>
           <div className="min-w-0 flex-1 text-[13px]">
-            <p className="line-clamp-2 font-semibold leading-snug text-[#141416]">
+            <p className="line-clamp-2 font-semibold leading-snug text-ink">
               {item.product.name}
             </p>
             <p className="mt-1 text-xs text-[#63636B]">
@@ -172,7 +172,7 @@ function OrderLines({
             </p>
             <p className="mt-0.5 text-xs text-[#63636B]">Qty {item.quantity}</p>
           </div>
-          <p className="shrink-0 text-[13px] font-semibold text-[#141416]">
+          <p className="shrink-0 text-[13px] font-semibold text-ink">
             {formatPrice(item.product.price * item.quantity, currency)}
           </p>
         </li>
@@ -183,15 +183,15 @@ function OrderLines({
 
 function CheckoutShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#141416]">
+    <div className="flex min-h-screen flex-col bg-white text-ink">
       <header className="border-b border-[#EAEAEA]">
         <div className="mx-auto flex h-[70px] max-w-[1140px] items-center justify-between gap-4 px-4 sm:px-6">
-          <Link href="/" aria-label="Dhaka Online home">
+          <Link href="/" aria-label="OnlineDhaka home">
             <BrandLogo size="md" />
           </Link>
           <Link
             href="/category/all"
-            className="inline-flex items-center gap-1 py-2 text-xs font-semibold text-[#555555] hover:text-[#D91F26]"
+            className="inline-flex items-center gap-1 py-2 text-xs font-semibold text-[#555555] hover:text-brand"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Continue shopping
@@ -283,8 +283,8 @@ export function CheckoutClient() {
       "aria-describedby": error ? `checkout-${name}-error` : undefined,
       className: `h-11 w-full min-w-0 rounded-[2px] border bg-white px-3 text-sm focus:outline-none focus:ring-1 ${
         error
-          ? "border-[#D91F26] focus:ring-[#D91F26]"
-          : "border-[#CCCCCC] focus:border-[#141416] focus:ring-[#141416]"
+          ? "border-danger focus:ring-danger"
+          : "border-[#CCCCCC] focus:border-ink focus:ring-ink"
       }`,
     };
     return (
@@ -306,7 +306,7 @@ export function CheckoutClient() {
           <input type="text" {...props} {...shared} />
         )}
         {error && (
-          <p id={`checkout-${name}-error`} className="mt-1 text-xs text-[#D91F26]">
+          <p id={`checkout-${name}-error`} className="mt-1 text-xs text-danger">
             {error}
           </p>
         )}
@@ -320,7 +320,7 @@ export function CheckoutClient() {
       <CheckoutShell>
         <div className="mx-auto max-w-xl">
           <div role="status" className="text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-[#0F766E]" />
+            <CheckCircle2 className="mx-auto h-12 w-12 text-brand" />
             <h1 className="mt-4 text-2xl font-bold tracking-tight">
               Thank you, {d.firstName.trim()}
             </h1>
@@ -360,7 +360,7 @@ export function CheckoutClient() {
           </dl>
           <Link
             href="/"
-            className="mt-8 block rounded-[2px] bg-[#141416] py-3.5 text-center text-sm font-bold text-white transition hover:bg-[#D91F26]"
+            className="mt-8 block rounded-[2px] bg-ink py-3.5 text-center text-sm font-bold text-white transition hover:bg-brand"
           >
             Back to home
           </Link>
@@ -390,7 +390,7 @@ export function CheckoutClient() {
           </p>
           <Link
             href="/category/all"
-            className="mt-6 inline-block rounded-[2px] bg-[#141416] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#D91F26]"
+            className="mt-6 inline-block rounded-[2px] bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand"
           >
             Browse products
           </Link>
@@ -401,9 +401,9 @@ export function CheckoutClient() {
 
   const totals = getCartTotals(cart, shippingTier, promoApplied);
   const optionClass = (selected: boolean) =>
-    `flex cursor-pointer items-center gap-3 border p-4 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#141416] ${
+    `flex cursor-pointer items-center gap-3 border p-4 text-sm transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink ${
       selected
-        ? "border-[#141416] bg-[#FAFAFC]"
+        ? "border-ink bg-[#FAFAFC]"
         : "border-[#DCDCE0] hover:border-[#868690]"
     }`;
   const legendClass = "mb-4 text-lg font-bold tracking-tight";
@@ -474,7 +474,7 @@ export function CheckoutClient() {
                       name="delivery"
                       checked={shippingTier === tier}
                       onChange={() => setShippingTier(tier)}
-                      className="h-4 w-4 shrink-0 accent-[#141416]"
+                      className="h-4 w-4 shrink-0 accent-ink"
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold">{option.label}</span>
@@ -501,7 +501,7 @@ export function CheckoutClient() {
                     name="payment"
                     checked={payment === id}
                     onChange={() => setPayment(id)}
-                    className="h-4 w-4 shrink-0 accent-[#141416]"
+                    className="h-4 w-4 shrink-0 accent-ink"
                   />
                   <span className="flex-1 font-semibold">{label}</span>
                   <Icon className="h-5 w-5 text-[#63636B]" />
@@ -509,7 +509,7 @@ export function CheckoutClient() {
               ))}
             </div>
             <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-[#63636B]">
-              <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-[#0F766E]" />
+              <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-brand" />
               This is a demo store. We don&apos;t ask for card details, and no
               payment is taken.
             </p>
@@ -525,7 +525,7 @@ export function CheckoutClient() {
             <button
               type="button"
               onClick={openCart}
-              className="-m-2 p-2 text-xs font-semibold text-[#555555] underline underline-offset-2 hover:text-[#D91F26] cursor-pointer"
+              className="-m-2 p-2 text-xs font-semibold text-[#555555] underline underline-offset-2 hover:text-brand cursor-pointer"
             >
               Edit bag
             </button>
@@ -536,7 +536,7 @@ export function CheckoutClient() {
           <div className="my-5 border-y border-[#E0E0E6] py-5">
             {promoApplied ? (
               <div className="flex items-center justify-between text-[13px]">
-                <span className="font-semibold text-[#0F766E]">
+                <span className="font-semibold text-brand">
                   {PROMO_CODE} applied, 15% off
                 </span>
                 <button
@@ -545,7 +545,7 @@ export function CheckoutClient() {
                     setPromoApplied(false);
                     setPromoInput("");
                   }}
-                  className="-m-2 p-2 text-xs font-semibold text-[#555555] underline underline-offset-2 hover:text-[#D91F26] cursor-pointer"
+                  className="-m-2 p-2 text-xs font-semibold text-[#555555] underline underline-offset-2 hover:text-brand cursor-pointer"
                 >
                   Remove
                 </button>
@@ -565,18 +565,18 @@ export function CheckoutClient() {
                         applyPromo();
                       }
                     }}
-                    className="h-10 w-full min-w-0 rounded-[2px] border border-[#CCCCCC] bg-white px-3 text-sm focus:border-[#141416] focus:outline-none"
+                    className="h-10 w-full min-w-0 rounded-[2px] border border-[#CCCCCC] bg-white px-3 text-sm focus:border-ink focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={applyPromo}
-                    className="shrink-0 rounded-[2px] border border-[#141416] px-4 text-xs font-semibold transition hover:bg-[#141416] hover:text-white cursor-pointer"
+                    className="shrink-0 rounded-[2px] border border-ink px-4 text-xs font-semibold transition hover:bg-ink hover:text-white cursor-pointer"
                   >
                     Apply
                   </button>
                 </div>
                 {promoError && (
-                  <p role="alert" className="mt-2 text-xs text-[#D91F26]">
+                  <p role="alert" className="mt-2 text-xs text-danger">
                     {promoError}
                   </p>
                 )}
@@ -593,7 +593,7 @@ export function CheckoutClient() {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-[2px] bg-[#D91F26] py-3.5 text-sm font-bold text-white transition hover:bg-[#B8181E] cursor-pointer"
+            className="mt-6 w-full rounded-[2px] bg-brand py-3.5 text-sm font-bold text-white transition hover:bg-brand-dark cursor-pointer"
           >
             Place demo order
           </button>

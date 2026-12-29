@@ -21,7 +21,7 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-[#141416]">
+    <div className="min-h-screen bg-white text-ink">
       {/* 1. Navbar */}
       <Header />
 

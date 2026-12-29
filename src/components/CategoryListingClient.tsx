@@ -120,7 +120,7 @@ function CircleTile({
       <span
         className={`relative block h-[84px] w-[84px] overflow-hidden rounded-full bg-[#F4F4F5] transition duration-300 sm:h-[100px] sm:w-[100px] ${
           selected
-            ? "ring-2 ring-[#D91F26] ring-offset-2"
+            ? "ring-2 ring-brand ring-offset-2"
             : "ring-1 ring-black/[0.07] group-hover:shadow-md"
         }`}
       >
@@ -135,8 +135,8 @@ function CircleTile({
       <span
         className={`mt-2.5 line-clamp-2 text-[12.5px] leading-tight sm:text-[13px] ${
           selected
-            ? "font-semibold text-[#D91F26]"
-            : "text-[#222222] group-hover:text-[#D91F26]"
+            ? "font-semibold text-brand"
+            : "text-[#222222] group-hover:text-brand"
         }`}
       >
         {circle.label}
@@ -241,12 +241,12 @@ export function CategoryListingClient({
     />
   );
   const darkButton =
-    "inline-flex items-center justify-center rounded-[2px] bg-[#141416] px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-[#D91F26] cursor-pointer";
+    "inline-flex items-center justify-center rounded-[2px] bg-ink px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-brand cursor-pointer";
   const circleClass =
     "group flex w-[88px] shrink-0 snap-start flex-col items-center pt-1 text-center sm:w-[108px]";
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#141416]">
+    <div className="min-h-screen flex flex-col bg-white text-ink">
       <Header activeSlug={slug} />
 
       <main className="flex-1 pt-5 pb-16">
@@ -255,13 +255,13 @@ export function CategoryListingClient({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[#63636B]"
           >
-            <Link href="/" className="hover:text-[#D91F26]">
+            <Link href="/" className="hover:text-brand">
               Home
             </Link>
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
             <span>{query ? "Search" : config.parentBreadcrumb}</span>
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
-            <span aria-current="page" className="font-medium text-[#141416]">
+            <span aria-current="page" className="font-medium text-ink">
               {query || config.title}
             </span>
           </nav>
@@ -326,7 +326,7 @@ export function CategoryListingClient({
               <SlidersHorizontal className="h-4 w-4" />
               Filters
               {filterCount > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D91F26] px-1 text-[11px] font-bold text-white">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">
                   {filterCount}
                 </span>
               )}
@@ -339,7 +339,7 @@ export function CategoryListingClient({
                   setSortBy(e.target.value as SortMode);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="h-10 w-full min-w-0 cursor-pointer rounded-[2px] border border-[#D4D4D8] bg-white px-2.5 text-[13px] font-semibold text-[#141416] focus:border-[#141416] focus:outline-none"
+                className="h-10 w-full min-w-0 cursor-pointer rounded-[2px] border border-[#D4D4D8] bg-white px-2.5 text-[13px] font-semibold text-ink focus:border-ink focus:outline-none"
               >
                 {Object.entries(SORTS).map(([value, { label }]) => (
                   <option key={value} value={value}>
@@ -382,7 +382,7 @@ export function CategoryListingClient({
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="cursor-pointer px-1.5 py-1.5 text-[12px] font-semibold text-[#D91F26] hover:underline"
+                    className="cursor-pointer px-1.5 py-1.5 text-[12px] font-semibold text-brand hover:underline"
                   >
                     Clear all
                   </button>
@@ -409,7 +409,7 @@ export function CategoryListingClient({
                       </p>
                       <div className="h-1 w-52 overflow-hidden rounded-full bg-[#ECECF0]">
                         <div
-                          className="h-full rounded-full bg-[#141416] transition-all"
+                          className="h-full rounded-full bg-ink transition-all"
                           style={{
                             width: `${(visible.length / results.length) * 100}%`,
                           }}
@@ -454,7 +454,7 @@ export function CategoryListingClient({
                       <Link
                         key={id}
                         href={`/category/${id}`}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#E0E0E4] bg-white px-4 py-2.5 text-[13px] font-medium transition hover:border-[#D91F26] hover:text-[#D91F26]"
+                        className="inline-flex items-center gap-2 rounded-full border border-[#E0E0E4] bg-white px-4 py-2.5 text-[13px] font-medium transition hover:border-brand hover:text-brand"
                       >
                         <Icon className="h-4 w-4 stroke-[1.7]" />
                         {label}

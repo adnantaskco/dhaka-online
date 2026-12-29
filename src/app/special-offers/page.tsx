@@ -3,7 +3,7 @@ import { OfferPage } from "@/components/OfferPage";
 import { SPECIAL_OFFERS } from "@/data/offers";
 
 export const metadata: Metadata = {
-  title: `${SPECIAL_OFFERS.title} | Dhaka Online`,
+  title: `${SPECIAL_OFFERS.title} | OnlineDhaka`,
   description: SPECIAL_OFFERS.description,
 };
 

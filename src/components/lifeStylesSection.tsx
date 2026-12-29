@@ -142,12 +142,12 @@ export function LifeStylesSection() {
     >
       <Container>
         <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-[#141416]">
+          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-ink">
             Life&apos;s Styles
           </h2>
           <Link
             href="/category/all"
-            className="text-xs font-semibold text-[#555555] hover:text-[#D91F26] inline-flex items-center gap-0.5"
+            className="text-xs font-semibold text-[#555555] hover:text-brand inline-flex items-center gap-0.5"
           >
             View all <ChevronRight className="h-3.5 w-3.5" />
           </Link>

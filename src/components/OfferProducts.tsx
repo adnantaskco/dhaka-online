@@ -47,8 +47,8 @@ export function OfferProducts({
             onClick={() => setDepartment(slug)}
             className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-semibold transition pointer-coarse:py-2.5 ${
               department === slug
-                ? "border-[#141416] bg-[#141416] text-white"
-                : "border-[#E0E0E4] bg-white text-[#222222] hover:border-[#141416]"
+                ? "border-ink bg-ink text-white"
+                : "border-[#E0E0E4] bg-white text-[#222222] hover:border-ink"
             }`}
           >
             {label} <span className="font-normal">({count})</span>

@@ -21,7 +21,7 @@ export function DualSpotlightsSection() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9 text-white">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-brand-light">
                 Signature Heritage Category
               </span>
               <h3 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">
@@ -33,7 +33,7 @@ export function DualSpotlightsSection() {
               </p>
               <Link
                 href="/category/lighting"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#141416] transition hover:bg-[#E61938] hover:text-white"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-ink transition hover:bg-brand hover:text-white"
               >
                 Shop Lighting &amp; Home <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -50,7 +50,7 @@ export function DualSpotlightsSection() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9 text-white">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF8C9B]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-brand-light">
                 Festive &amp; Evening
               </span>
               <h3 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">
@@ -62,7 +62,7 @@ export function DualSpotlightsSection() {
               </p>
               <Link
                 href="/category/women"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#141416] transition hover:bg-[#E61938] hover:text-white"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-ink transition hover:bg-brand hover:text-white"
               >
                 Explore Evening Edit <ArrowRight className="h-3.5 w-3.5" />
               </Link>

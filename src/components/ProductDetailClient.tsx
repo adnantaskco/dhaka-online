@@ -67,11 +67,11 @@ function Perk({
 }) {
   return (
     <li className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F5F7] text-[#D91F26]">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F5F7] text-brand">
         {icon}
       </span>
       <span className="min-w-0 text-xs leading-snug">
-        <span className="block font-semibold text-[#141416]">{title}</span>
+        <span className="block font-semibold text-ink">{title}</span>
         <span className="block text-[#63636B]">{text}</span>
       </span>
     </li>
@@ -175,15 +175,15 @@ export function ProductDetailClient({
         aria-label="Breadcrumb"
         className="mb-5 flex items-center gap-1.5 text-xs text-[#63636B]"
       >
-        <Link href="/" className="hover:text-[#D91F26]">
+        <Link href="/" className="hover:text-brand">
           Home
         </Link>
         <ChevronRight className="h-3 w-3 shrink-0" />
-        <Link href="/category/all" className="hover:text-[#D91F26]">
+        <Link href="/category/all" className="hover:text-brand">
           Products
         </Link>
         <ChevronRight className="h-3 w-3 shrink-0" />
-        <span aria-current="page" className="truncate text-[#141416]">
+        <span aria-current="page" className="truncate text-ink">
           {product.name}
         </span>
       </nav>
@@ -202,7 +202,7 @@ export function ProductDetailClient({
                 className="object-cover"
               />
               {discountPct > 0 && (
-                <span className="absolute left-3 top-3 rounded-full bg-[#D91F26] px-3 py-1 text-xs font-bold text-white">
+                <span className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">
                   {discountPct}% off
                 </span>
               )}
@@ -211,7 +211,7 @@ export function ProductDetailClient({
             {/* Details */}
             <div className="min-w-0">
               {product.badge && (
-                <span className="mb-2 inline-block rounded-full bg-[#141416] px-3 py-1 text-[11px] font-bold text-white">
+                <span className="mb-2 inline-block rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-white">
                   {product.badge}
                 </span>
               )}
@@ -232,13 +232,13 @@ export function ProductDetailClient({
               <button
                 type="button"
                 onClick={showDescription}
-                className="mt-1 py-1 text-[13px] font-semibold text-[#D91F26] hover:underline cursor-pointer"
+                className="mt-1 py-1 text-[13px] font-semibold text-brand hover:underline cursor-pointer"
               >
                 See all
               </button>
 
               <div className="mt-2 flex flex-wrap items-baseline gap-x-3">
-                <span className="text-[28px] font-extrabold tracking-tight text-[#D91F26]">
+                <span className="text-[28px] font-extrabold tracking-tight text-brand">
                   {formatPrice(product.price, currency)}
                 </span>
                 {discountPct > 0 && (
@@ -264,7 +264,7 @@ export function ProductDetailClient({
                         aria-pressed={color === sw.name}
                         className={`h-8 w-8 rounded-full border cursor-pointer ${
                           color === sw.name
-                            ? "border-[#141416] ring-2 ring-[#141416] ring-offset-2"
+                            ? "border-ink ring-2 ring-ink ring-offset-2"
                             : "border-black/20"
                         }`}
                         style={{ backgroundColor: sw.hex }}
@@ -289,8 +289,8 @@ export function ProductDetailClient({
                         aria-pressed={size === s}
                         className={`h-9 min-w-[44px] rounded-[2px] border px-3 text-xs font-semibold transition cursor-pointer ${
                           size === s
-                            ? "border-[#141416] bg-[#141416] text-white"
-                            : "border-[#DCDCE0] hover:border-[#141416]"
+                            ? "border-ink bg-ink text-white"
+                            : "border-[#DCDCE0] hover:border-ink"
                         }`}
                       >
                         {s}
@@ -312,7 +312,7 @@ export function ProductDetailClient({
                     onClick={() => setQuantity((q) => q - 1)}
                     disabled={quantity <= 1}
                     aria-label="Decrease quantity"
-                    className="flex h-full w-11 items-center justify-center enabled:cursor-pointer enabled:hover:text-[#D91F26] disabled:opacity-30"
+                    className="flex h-full w-11 items-center justify-center enabled:cursor-pointer enabled:hover:text-brand disabled:opacity-30"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -324,7 +324,7 @@ export function ProductDetailClient({
                     onClick={() => setQuantity((q) => q + 1)}
                     disabled={quantity >= MAX_QUANTITY}
                     aria-label="Increase quantity"
-                    className="flex h-full w-11 items-center justify-center enabled:cursor-pointer enabled:hover:text-[#D91F26] disabled:opacity-30"
+                    className="flex h-full w-11 items-center justify-center enabled:cursor-pointer enabled:hover:text-brand disabled:opacity-30"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -333,14 +333,14 @@ export function ProductDetailClient({
                   type="button"
                   onClick={share}
                   aria-label="Share this product"
-                  className={`${actionClass} w-11 justify-self-end border border-[#DCDCE0] px-0 hover:border-[#141416]`}
+                  className={`${actionClass} w-11 justify-self-end border border-[#DCDCE0] px-0 hover:border-ink`}
                 >
                   <Share2 className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => addToCart(product, color, size, quantity)}
-                  className={`${actionClass} bg-[#141416] text-white hover:bg-[#33333A]`}
+                  className={`${actionClass} bg-ink text-white hover:bg-brand`}
                 >
                   <ShoppingCart className="h-4 w-4" />
                   Add to Cart
@@ -348,7 +348,7 @@ export function ProductDetailClient({
                 <button
                   type="button"
                   onClick={buyNow}
-                  className={`${actionClass} bg-[#D91F26] text-white hover:bg-[#B8181E]`}
+                  className={`${actionClass} bg-brand text-white hover:bg-brand-dark`}
                 >
                   Buy Now
                 </button>
@@ -366,7 +366,7 @@ export function ProductDetailClient({
                 <button
                   type="button"
                   onClick={() => orderBy("call")}
-                  className={`${actionClass} flex-1 whitespace-nowrap border border-[#141416] hover:bg-[#F5F5F7]`}
+                  className={`${actionClass} flex-1 whitespace-nowrap border border-ink hover:bg-[#F5F5F7]`}
                 >
                   <Phone className="h-4 w-4" />
                   Call for Order
@@ -394,7 +394,7 @@ export function ProductDetailClient({
               <dl className="mt-4 space-y-1.5 text-[13px] text-[#63636B]">
                 <div className="flex gap-1.5">
                   <dt>SKU:</dt>
-                  <dd className="min-w-0 break-words text-[#141416]">
+                  <dd className="min-w-0 break-words text-ink">
                     {product.id.toUpperCase()}
                   </dd>
                 </div>
@@ -403,7 +403,7 @@ export function ProductDetailClient({
                   <dd>
                     <Link
                       href={categoryHref}
-                      className="text-[#D91F26] hover:underline"
+                      className="text-brand hover:underline"
                     >
                       {product.categoryLabel}
                     </Link>
@@ -412,7 +412,7 @@ export function ProductDetailClient({
                       href={`${categoryHref}?sub=${encodeURIComponent(
                         product.type
                       )}`}
-                      className="text-[#D91F26] hover:underline"
+                      className="text-brand hover:underline"
                     >
                       {product.type}
                     </Link>
@@ -442,8 +442,8 @@ export function ProductDetailClient({
                   onClick={() => setTab(t.id)}
                   className={`-mb-px border-b-2 py-3 text-sm font-semibold transition cursor-pointer ${
                     tab === t.id
-                      ? "border-[#D91F26] text-[#D91F26]"
-                      : "border-transparent text-[#55555E] hover:text-[#141416]"
+                      ? "border-brand text-brand"
+                      : "border-transparent text-[#55555E] hover:text-ink"
                   }`}
                 >
                   {t.label}
@@ -475,7 +475,7 @@ export function ProductDetailClient({
                       key={label}
                       className="grid grid-cols-[110px_minmax(0,1fr)] gap-3 py-2.5 sm:grid-cols-[180px_minmax(0,1fr)]"
                     >
-                      <dt className="font-semibold text-[#141416]">
+                      <dt className="font-semibold text-ink">
                         {label}
                       </dt>
                       <dd className="break-words">{value}</dd>
@@ -496,7 +496,7 @@ export function ProductDetailClient({
                       >
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                           <Stars rating={r.rating} />
-                          <span className="font-semibold text-[#141416]">
+                          <span className="font-semibold text-ink">
                             {r.author}
                           </span>
                           <span className="text-xs text-[#77777F]">
@@ -536,7 +536,7 @@ export function ProductDetailClient({
                 {variant && (
                   <p className="truncate text-[#63636B]">{variant}</p>
                 )}
-                <p className="text-[#D91F26]">
+                <p className="text-brand">
                   {formatPrice(product.price, currency)} × {quantity}
                 </p>
               </div>
@@ -581,7 +581,7 @@ export function ProductDetailClient({
                       />
                     </span>
                     <span className="min-w-0 text-[13px]">
-                      <span className="block truncate font-medium group-hover:text-[#D91F26]">
+                      <span className="block truncate font-medium group-hover:text-brand">
                         {s.name}
                       </span>
                       {s.originalPrice > s.price && (

@@ -10,7 +10,7 @@ export interface Offer {
   /** Pictures on the banner; keep them to products that are in the offer. */
   bannerProducts: Product[];
   /** Colours of the banner. */
-  theme: "red" | "dark";
+  theme: "blue" | "navy";
   /** Shows the countdown and the "claimed" bars on the cards. */
   isFlash: boolean;
 }
@@ -40,7 +40,7 @@ export const FLASH_SALE: Offer = {
     "burgundy-crossbody",
     "gloss-nail-lacquer-set",
   ]),
-  theme: "red",
+  theme: "blue",
   isFlash: true,
 };
 
@@ -55,6 +55,6 @@ export const SPECIAL_OFFERS: Offer = {
     "ivory-satin-heels",
     "cream-sculpt-bag",
   ]),
-  theme: "dark",
+  theme: "navy",
   isFlash: false,
 };

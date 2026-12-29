@@ -16,7 +16,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const config = getCategoryConfig(slug);
   return {
-    title: `${config.title} | Dhaka Online`,
+    title: `${config.title} | OnlineDhaka`,
     description: config.description,
   };
 }

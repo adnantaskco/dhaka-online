@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 
 export default function ProductNotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#141416]">
+    <div className="flex min-h-screen flex-col bg-white text-ink">
       <Header />
       <main className="flex-1">
         <Container className="py-24 text-center">
@@ -17,7 +17,7 @@ export default function ProductNotFound() {
           </p>
           <Link
             href="/category/all"
-            className="mt-6 inline-block rounded-[2px] bg-[#141416] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#D91F26]"
+            className="mt-6 inline-block rounded-[2px] bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand"
           >
             Browse products
           </Link>

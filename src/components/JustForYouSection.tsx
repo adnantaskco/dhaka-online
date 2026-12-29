@@ -28,7 +28,7 @@ export function JustForYouSection() {
   const canExpand = count < PICKS.length;
   const visible = PICKS.slice(0, count);
   const actionClass =
-    "inline-flex min-w-[200px] items-center justify-center rounded-[2px] border border-[#141416] px-8 py-3 text-sm font-semibold text-[#141416] transition hover:bg-[#141416] hover:text-white cursor-pointer";
+    "inline-flex min-w-[200px] items-center justify-center rounded-[2px] border border-ink px-8 py-3 text-sm font-semibold text-ink transition hover:bg-ink hover:text-white cursor-pointer";
 
   return (
     <section
@@ -37,7 +37,7 @@ export function JustForYouSection() {
       className="pt-4 pb-14"
     >
       <Container>
-        <h2 className="mb-6 text-center text-[24px] sm:text-[28px] font-extrabold tracking-[-0.02em] text-[#141416]">
+        <h2 className="mb-6 text-center text-[24px] sm:text-[28px] font-extrabold tracking-[-0.02em] text-ink">
           Just For You
         </h2>
 

@@ -5,8 +5,8 @@ import { Offer } from "@/data/offers";
 import { FlashCountdown } from "./FlashCountdown";
 
 const THEMES = {
-  red: { banner: "bg-[#D91F26]", eyebrow: "text-white" },
-  dark: { banner: "bg-[#141416]", eyebrow: "text-[#F7B519]" },
+  blue: { banner: "bg-brand", eyebrow: "text-white" },
+  navy: { banner: "bg-ink", eyebrow: "text-brand-light" },
 };
 
 export function OfferBanner({ offer }: { offer: Offer }) {
@@ -35,7 +35,7 @@ export function OfferBanner({ offer }: { offer: Offer }) {
             <span className="text-[13px] font-medium">Ends in</span>
             <FlashCountdown
               className="text-[18px] font-bold"
-              boxClassName="rounded-[2px] bg-white px-2 py-1 text-[#141416]"
+              boxClassName="rounded-[2px] bg-white px-2 py-1 text-ink"
             />
           </div>
         )}

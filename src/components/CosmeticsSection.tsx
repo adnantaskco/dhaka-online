@@ -25,14 +25,14 @@ export function CosmeticsSection() {
           headerClassName="mb-4 flex items-center justify-between gap-3"
           cardClassName="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-5rem)/6)]"
           heading={
-            <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-[#141416]">
+            <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-ink">
               Cosmetics
             </h2>
           }
           actions={
             <Link
               href="/category/cosmetics"
-              className="text-xs font-semibold text-[#555555] hover:text-[#D91F26] inline-flex items-center gap-0.5"
+              className="text-xs font-semibold text-[#555555] hover:text-brand inline-flex items-center gap-0.5"
             >
               View all <ChevronRight className="h-3.5 w-3.5" />
             </Link>

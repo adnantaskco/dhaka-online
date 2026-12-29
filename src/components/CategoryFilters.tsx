@@ -31,7 +31,7 @@ const MAX_OPTIONS = 8;
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details open className="group/facet border-b border-[#EAEAEA] py-4">
-      <summary className="flex cursor-pointer list-none items-center justify-between text-[13.5px] font-bold text-[#141416] [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-[13.5px] font-bold text-ink [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronDown className="h-4 w-4 text-[#63636B] transition-transform group-open/facet:rotate-180 motion-reduce:transition-none" />
       </summary>
@@ -68,7 +68,7 @@ function CheckboxList({
                 className={`flex items-center gap-2.5 py-1 pointer-coarse:py-2 ${
                   count === 0 && !checked
                     ? "text-[#A1A1AA]"
-                    : "cursor-pointer hover:text-[#D91F26]"
+                    : "cursor-pointer hover:text-brand"
                 }`}
               >
                 <input
@@ -76,7 +76,7 @@ function CheckboxList({
                   checked={checked}
                   disabled={count === 0 && !checked}
                   onChange={() => onToggle(value)}
-                  className="h-4 w-4 shrink-0 accent-[#D91F26]"
+                  className="h-4 w-4 shrink-0 accent-brand"
                 />
                 {facetKey === "color" && (
                   <span
@@ -95,7 +95,7 @@ function CheckboxList({
         <button
           type="button"
           onClick={() => setShowAll((v) => !v)}
-          className="mt-2 cursor-pointer py-1 text-[12px] font-semibold text-[#D91F26] hover:underline"
+          className="mt-2 cursor-pointer py-1 text-[12px] font-semibold text-brand hover:underline"
         >
           {showAll ? "Show less" : `Show all ${options.length}`}
         </button>
@@ -138,7 +138,7 @@ export function CategoryFilters({
   const toLocal = (usd: number | null) =>
     usd === null ? "" : String(Math.round(usd * rate * 100) / 100);
   const priceInputClass =
-    "w-full min-w-0 rounded-[2px] border border-[#D4D4D8] px-2 py-2 text-[12.5px] focus:border-[#141416] focus:outline-none";
+    "w-full min-w-0 rounded-[2px] border border-[#D4D4D8] px-2 py-2 text-[12.5px] focus:border-ink focus:outline-none";
 
   const price = (
     <Group key="price" title={`Price (${symbol})`}>
@@ -171,7 +171,7 @@ export function CategoryFilters({
         />
         <button
           type="submit"
-          className="shrink-0 cursor-pointer rounded-[2px] bg-[#141416] px-3 py-2 text-[12.5px] font-semibold text-white transition hover:bg-[#D91F26]"
+          className="shrink-0 cursor-pointer rounded-[2px] bg-ink px-3 py-2 text-[12.5px] font-semibold text-white transition hover:bg-brand"
         >
           Go
         </button>
@@ -194,8 +194,8 @@ export function CategoryFilters({
                 onClick={() => onToggle("size", value)}
                 className={`rounded-[2px] border px-2.5 py-1.5 pointer-coarse:px-3 pointer-coarse:py-2 text-[12px] font-medium transition enabled:cursor-pointer disabled:text-[#A1A1AA] ${
                   active
-                    ? "border-[#141416] bg-[#141416] text-white"
-                    : "border-[#DCDCE0] bg-white text-[#333333] enabled:hover:border-[#141416]"
+                    ? "border-ink bg-ink text-white"
+                    : "border-[#DCDCE0] bg-white text-[#333333] enabled:hover:border-ink"
                 }`}
               >
                 {value}
@@ -217,12 +217,12 @@ export function CategoryFilters({
   return (
     <div className="text-[13px] text-[#333333]">
       <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-3">
-        <h2 className="text-[15px] font-bold text-[#141416]">Filters</h2>
+        <h2 className="text-[15px] font-bold text-ink">Filters</h2>
         {countFilters(filters) > 0 && (
           <button
             type="button"
             onClick={onClear}
-            className="cursor-pointer text-[12px] font-semibold text-[#D91F26] hover:underline"
+            className="cursor-pointer text-[12px] font-semibold text-brand hover:underline"
           >
             Clear all
           </button>

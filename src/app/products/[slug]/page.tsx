@@ -24,9 +24,9 @@ export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const product = getProduct((await params).slug);
-  if (!product) return { title: "Product not found | Dhaka Online" };
+  if (!product) return { title: "Product not found | OnlineDhaka" };
   return {
-    title: `${product.name} | Dhaka Online`,
+    title: `${product.name} | OnlineDhaka`,
     description: product.description,
   };
 }
@@ -52,7 +52,7 @@ async function ProductDetails({ params }: ProductPageProps) {
 // prefetched shell and navigation is instant.
 export default function ProductPage({ params }: ProductPageProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#141416]">
+    <div className="flex min-h-screen flex-col bg-white text-ink">
       <Header />
       <main className="flex-1">
         <Suspense fallback={<ProductDetailSkeleton />}>

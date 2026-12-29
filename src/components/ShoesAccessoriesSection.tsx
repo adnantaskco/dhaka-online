@@ -59,7 +59,7 @@ function ShoeAccCard({ item, sizes }: { item: ShoeAccItem; sizes: string }) {
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/18 via-transparent to-transparent" />
 
-      <span className="absolute bottom-4 left-4 inline-flex items-center gap-0.5 rounded-full bg-white px-4 py-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.02em] text-[#141416] shadow-sm transition group-hover:bg-[#141416] group-hover:text-white whitespace-nowrap">
+      <span className="absolute bottom-4 left-4 inline-flex items-center gap-0.5 rounded-full bg-white px-4 py-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.02em] text-ink shadow-sm transition group-hover:bg-ink group-hover:text-white whitespace-nowrap">
         <span>{item.label}</span>
         <ChevronRight className="h-3.5 w-3.5 stroke-[2.6]" />
       </span>
@@ -76,12 +76,12 @@ export function ShoesAccessoriesSection() {
     >
       <Container>
         <div className="mb-4 flex items-end justify-between">
-          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-[#141416]">
+          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-ink">
             Shoes &amp; Accessories
           </h2>
           <Link
             href="/category/accessories"
-            className="text-xs font-semibold text-[#555555] hover:text-[#D91F26] inline-flex items-center gap-0.5"
+            className="text-xs font-semibold text-[#555555] hover:text-brand inline-flex items-center gap-0.5"
           >
             View all <ChevronRight className="h-3.5 w-3.5" />
           </Link>

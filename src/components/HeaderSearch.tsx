@@ -46,7 +46,7 @@ export function HeaderSearch({ className = "" }: { className?: string }) {
     <div ref={searchRef} className={`relative ${className}`}>
       <form
         onSubmit={handleSearchSubmit}
-        className="flex h-[42px] w-full items-stretch overflow-hidden rounded-[4px] border-[1.5px] border-[#141416] bg-white"
+        className="flex h-[42px] w-full items-stretch overflow-hidden rounded-[4px] border-[1.5px] border-ink bg-white"
       >
         <input
           type="text"
@@ -56,13 +56,13 @@ export function HeaderSearch({ className = "" }: { className?: string }) {
           onFocus={() => setSearchFocused(true)}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Phones, fashion, beauty…"
-          className="flex-1 min-w-0 bg-transparent px-3.5 text-[16px] md:text-[13.5px] text-[#141416] placeholder:text-[14px] md:placeholder:text-[13.5px] placeholder:text-[#63636B] focus:outline-none"
+          className="flex-1 min-w-0 bg-transparent px-3.5 text-[16px] md:text-[13.5px] text-ink placeholder:text-[14px] md:placeholder:text-[13.5px] placeholder:text-[#63636B] focus:outline-none"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="px-2 text-[#888888] hover:text-[#141416] cursor-pointer"
+            className="px-2 text-[#888888] hover:text-ink cursor-pointer"
             aria-label="Clear search"
           >
             <X className="h-3.5 w-3.5" />
@@ -70,7 +70,7 @@ export function HeaderSearch({ className = "" }: { className?: string }) {
         )}
         <button
           type="submit"
-          className="flex w-[48px] shrink-0 items-center justify-center bg-[#141416] text-white transition hover:bg-[#D91F26] cursor-pointer"
+          className="flex w-[48px] shrink-0 items-center justify-center bg-ink text-white transition hover:bg-brand cursor-pointer"
           aria-label="Search"
         >
           <Search className="h-[19px] w-[19px] stroke-[2]" />
@@ -88,7 +88,7 @@ export function HeaderSearch({ className = "" }: { className?: string }) {
                 <button
                   type="button"
                   onClick={handleSearchSubmit}
-                  className="text-[11px] font-semibold text-[#D91F26] hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-brand hover:underline cursor-pointer"
                 >
                   View all results
                 </button>
@@ -110,14 +110,14 @@ export function HeaderSearch({ className = "" }: { className?: string }) {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13px] font-medium text-[#141416]">
+                    <p className="truncate text-[13px] font-medium text-ink">
                       {p.name}
                     </p>
                     <p className="text-[11px] text-[#63636B]">
                       {p.categoryLabel} · {p.type}
                     </p>
                   </div>
-                  <span className="text-[13px] font-bold text-[#141416] shrink-0">
+                  <span className="text-[13px] font-bold text-ink shrink-0">
                     {formatPrice(p.price, currency)}
                   </span>
                 </Link>

@@ -165,7 +165,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
       {/* The open cart already shows the change, and a toast would cover Checkout */}
       {toast && !cartOpen && (
-        <div className="fixed bottom-5 right-4 sm:right-5 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full bg-[#141416] px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
+        <div className="fixed bottom-5 right-4 sm:right-5 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white shadow-xl">
           <Check className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
           <span className="truncate">{toast}</span>
         </div>

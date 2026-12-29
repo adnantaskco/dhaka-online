@@ -154,7 +154,7 @@ export function Rail({
               onClick={() => scrollRail(-1)}
               disabled={atStart}
               aria-label={`Previous ${label}`}
-              className="flex h-8 w-8 min-[375px]:h-9 min-[375px]:w-9 items-center justify-center rounded-full border border-[#D4D4D8] bg-white text-[#141416] transition enabled:cursor-pointer enabled:hover:bg-[#141416] enabled:hover:text-white disabled:opacity-35"
+              className="flex h-8 w-8 min-[375px]:h-9 min-[375px]:w-9 items-center justify-center rounded-full border border-[#D4D4D8] bg-white text-ink transition enabled:cursor-pointer enabled:hover:bg-ink enabled:hover:text-white disabled:opacity-35"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -163,7 +163,7 @@ export function Rail({
               onClick={() => scrollRail(1)}
               disabled={atEnd}
               aria-label={`Next ${label}`}
-              className="flex h-8 w-8 min-[375px]:h-9 min-[375px]:w-9 items-center justify-center rounded-full border border-[#D4D4D8] bg-white text-[#141416] transition enabled:cursor-pointer enabled:hover:bg-[#141416] enabled:hover:text-white disabled:opacity-35"
+              className="flex h-8 w-8 min-[375px]:h-9 min-[375px]:w-9 items-center justify-center rounded-full border border-[#D4D4D8] bg-white text-ink transition enabled:cursor-pointer enabled:hover:bg-ink enabled:hover:text-white disabled:opacity-35"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

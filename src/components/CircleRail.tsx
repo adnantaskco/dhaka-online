@@ -44,7 +44,7 @@ export function CircleRail({
   };
 
   const arrowClass = (enabled: boolean) =>
-    `hidden sm:flex absolute ${arrowClassName} -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/95 text-[#141416] shadow-md backdrop-blur-sm transition-all duration-200 cursor-pointer hover:bg-white hover:scale-105 ${
+    `hidden sm:flex absolute ${arrowClassName} -translate-y-1/2 z-10 h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/95 text-ink shadow-md backdrop-blur-sm transition-all duration-200 cursor-pointer hover:bg-white hover:scale-105 ${
       enabled ? "opacity-90 hover:opacity-100" : "opacity-0 pointer-events-none"
     }`;
 

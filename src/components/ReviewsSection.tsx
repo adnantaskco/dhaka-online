@@ -57,16 +57,16 @@ export function ReviewsSection() {
           headerClassName="mb-8 flex flex-wrap items-end justify-between gap-4"
           heading={
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
               Customer Reviews
             </p>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#141416]">
+            <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-ink">
               What Our Customers Say
             </h2>
           </div>
           }
           actions={
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#141416]">
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
             <div className="flex text-[#F59E0B]">
               {[1, 2, 3, 4, 5].map((n) => (
                 <Star key={n} className="h-4 w-4 fill-current" />
@@ -88,7 +88,7 @@ export function ReviewsSection() {
                       <Star key={n} className="h-3.5 w-3.5 fill-current" />
                     ))}
                   </div>
-                  <span className="rounded-full bg-[#0F766E]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
+                  <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-[10px] font-bold text-brand">
                     {rev.tag}
                   </span>
                 </div>
@@ -97,7 +97,7 @@ export function ReviewsSection() {
                 </p>
               </div>
               <div className="mt-5 border-t border-[#F0F0F3] pt-3.5 flex items-center justify-between text-xs">
-                <span className="font-bold text-[#141416]">
+                <span className="font-bold text-ink">
                   {rev.name}{" "}
                   <span className="font-normal text-[#868690]">
                     · {rev.location}

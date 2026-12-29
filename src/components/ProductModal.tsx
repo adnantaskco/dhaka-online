@@ -101,7 +101,7 @@ export function ProductModal({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#141416] shadow-sm transition hover:bg-[#F5F5F7] cursor-pointer"
+          className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm transition hover:bg-[#F5F5F7] cursor-pointer"
           aria-label="Close product preview"
         >
           <X className="h-4 w-4" />
@@ -119,7 +119,7 @@ export function ProductModal({
             className="object-cover"
           />
           {discountPct > 0 && (
-            <span className="absolute left-4 top-4 rounded-full bg-[#E61938] px-3 py-1 text-xs font-bold text-white shadow-xs">
+            <span className="absolute left-4 top-4 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white shadow-xs">
               Save {discountPct}%
             </span>
           )}
@@ -130,25 +130,25 @@ export function ProductModal({
           <div className="flex items-center gap-2 text-xs font-medium text-[#63636B]">
             <span>{product.categoryLabel}</span>
             <span>·</span>
-            <span className="inline-flex items-center gap-1 font-semibold text-[#141416]">
+            <span className="inline-flex items-center gap-1 font-semibold text-ink">
               <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" />
               {product.rating.toFixed(1)} ({product.reviewCount} reviews)
             </span>
           </div>
 
-          <h2 className="mt-2 pr-8 text-2xl font-bold tracking-tight text-[#141416]">
+          <h2 className="mt-2 pr-8 text-2xl font-bold tracking-tight text-ink">
             {product.name}
           </h2>
 
           <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-            <span className="text-2xl font-extrabold text-[#141416]">
+            <span className="text-2xl font-extrabold text-ink">
               {formatPrice(product.price, currency)}
             </span>
             <span className="text-sm text-[#868690] line-through">
               {formatPrice(product.originalPrice, currency)}
             </span>
             {product.freeShippingEligible && (
-              <span className="rounded-full bg-[#0F766E]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F766E]">
+              <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand">
                 Free shipping eligible
               </span>
             )}
@@ -162,7 +162,7 @@ export function ProductModal({
           {product.swatches.length > 0 && (
           <div className="mt-5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#141416]">
+              <span className="font-semibold text-ink">
                 Color: <span className="font-normal text-[#63636B]">{activeColor}</span>
               </span>
             </div>
@@ -174,7 +174,7 @@ export function ProductModal({
                   onClick={() => setSelectedColorIdx(idx)}
                   className={`h-7 w-7 rounded-full border transition cursor-pointer ${
                     selectedColorIdx === idx
-                      ? "ring-2 ring-[#141416] ring-offset-2 border-[#141416]"
+                      ? "ring-2 ring-ink ring-offset-2 border-ink"
                       : "border-black/15 hover:scale-105"
                   }`}
                   style={{ backgroundColor: sw.hex }}
@@ -189,7 +189,7 @@ export function ProductModal({
           {/* Size Selector + Interactive Find My Size */}
           <div className="mt-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#141416]">
+              <span className="text-xs font-semibold text-ink">
                 {product.hasSizeFinder ? "Size" : "Variant"}:{" "}
                 <span className="font-normal text-[#63636B]">{activeSize}</span>
               </span>
@@ -198,7 +198,7 @@ export function ProductModal({
                 <button
                   type="button"
                   onClick={() => setShowSizeFinder((s) => !s)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0F766E]/10 px-3 py-1 text-[11px] font-semibold text-[#0F766E] transition hover:bg-[#0F766E]/15 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-[11px] font-semibold text-brand transition hover:bg-brand/15 cursor-pointer"
                 >
                   <Ruler className="h-3.5 w-3.5" />
                   <span>{showSizeFinder ? "Hide Size Finder" : "Find My Size"}</span>
@@ -214,8 +214,8 @@ export function ProductModal({
                   onClick={() => setSelectedSize(size)}
                   className={`min-w-[52px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
                     activeSize === size
-                      ? "border-[#141416] bg-[#141416] text-white"
-                      : "border-[#E0E0E6] bg-white text-[#141416] hover:border-[#141416]"
+                      ? "border-ink bg-ink text-white"
+                      : "border-[#E0E0E6] bg-white text-ink hover:border-ink"
                   }`}
                 >
                   {size}
@@ -225,20 +225,20 @@ export function ProductModal({
 
             {/* Interactive Fit Calculator */}
             {product.hasSizeFinder && showSizeFinder && (
-              <div className="mt-3 rounded-2xl border border-[#0F766E]/25 bg-[#F2F9F8] p-4 space-y-3">
+              <div className="mt-3 rounded-2xl border border-brand/25 bg-brand-soft p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand">
                     <Sparkles className="h-3.5 w-3.5" />
                     Smart Fit Recommendation
                   </span>
-                  <span className="text-[11px] font-medium text-[#0F766E]/80">
+                  <span className="text-[11px] font-medium text-brand/80">
                     {product.fitScore.percent}% buyers say {product.fitScore.label}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <label className="space-y-1">
-                    <span className="flex justify-between font-medium text-[#141416]">
+                    <span className="flex justify-between font-medium text-ink">
                       Height <strong>{heightCm} cm</strong>
                     </span>
                     <input
@@ -247,11 +247,11 @@ export function ProductModal({
                       max={198}
                       value={heightCm}
                       onChange={(e) => setHeightCm(Number(e.target.value))}
-                      className="w-full accent-[#0F766E]"
+                      className="w-full accent-brand"
                     />
                   </label>
                   <label className="space-y-1">
-                    <span className="flex justify-between font-medium text-[#141416]">
+                    <span className="flex justify-between font-medium text-ink">
                       Weight <strong>{weightKg} kg</strong>
                     </span>
                     <input
@@ -260,13 +260,13 @@ export function ProductModal({
                       max={115}
                       value={weightKg}
                       onChange={(e) => setWeightKg(Number(e.target.value))}
-                      className="w-full accent-[#0F766E]"
+                      className="w-full accent-brand"
                     />
                   </label>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <div className="flex rounded-full bg-white p-0.5 border border-[#0F766E]/15">
+                  <div className="flex rounded-full bg-white p-0.5 border border-brand/15">
                     {(["fitted", "regular", "relaxed"] as const).map((pref) => (
                       <button
                         key={pref}
@@ -274,7 +274,7 @@ export function ProductModal({
                         onClick={() => setFitPref(pref)}
                         className={`rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize transition cursor-pointer ${
                           fitPref === pref
-                            ? "bg-[#0F766E] text-white"
+                            ? "bg-brand text-white"
                             : "text-[#55555E]"
                         }`}
                       >
@@ -286,7 +286,7 @@ export function ProductModal({
                   <button
                     type="button"
                     onClick={() => setSelectedSize(recommendedSize)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#141416] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#0F766E] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-brand cursor-pointer"
                   >
                     Recommended: {recommendedSize} — Apply
                   </button>
@@ -298,11 +298,11 @@ export function ProductModal({
           {/* Transparent Shipping Box */}
           <div className="mt-5 rounded-2xl border border-[#E8E8EC] bg-[#FAFAFC] p-3.5 text-xs space-y-2">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-semibold text-[#141416]">
-                <Truck className="h-4 w-4 text-[#0F766E]" />
+              <span className="inline-flex items-center gap-2 font-semibold text-ink">
+                <Truck className="h-4 w-4 text-brand" />
                 Standard Delivery ({product.deliveryWindow})
               </span>
-              <span className="font-semibold text-[#0F766E]">
+              <span className="font-semibold text-brand">
                 {product.price >= 79 ? "Free" : formatPrice(4.99, currency)}
               </span>
             </div>
@@ -314,7 +314,7 @@ export function ProductModal({
               <span>{formatPrice(12.99, currency)}</span>
             </div>
             <div className="flex items-center gap-2 border-t border-[#E8E8EC] pt-2 text-[11px] text-[#63636B]">
-              <RotateCcw className="h-3.5 w-3.5 text-[#0F766E]" />
+              <RotateCcw className="h-3.5 w-3.5 text-brand" />
               <span>
                 Upfront taxes & duties shown in bag · Free 30-day size exchanges
               </span>
@@ -328,8 +328,8 @@ export function ProductModal({
               onClick={handleAdd}
               className={`flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white shadow-md transition cursor-pointer ${
                 addedFlash
-                  ? "bg-[#0F766E]"
-                  : "bg-[#141416] hover:bg-[#E61938]"
+                  ? "bg-brand"
+                  : "bg-ink hover:bg-brand"
               }`}
             >
               {addedFlash ? (
@@ -351,7 +351,7 @@ export function ProductModal({
               <ul className="mt-2.5 space-y-1.5 text-xs text-[#32323A]">
                 {product.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E]" />
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -361,10 +361,10 @@ export function ProductModal({
             {product.reviews[0] && (
               <div className="rounded-xl bg-[#F5F5F7] p-3.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-[#141416]">
+                  <span className="text-[11px] font-bold text-ink">
                     {product.reviews[0].author}
                   </span>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-[#0F766E]">
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-brand">
                     {product.reviews[0].fit}
                   </span>
                 </div>

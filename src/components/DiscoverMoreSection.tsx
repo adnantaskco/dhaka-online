@@ -98,7 +98,7 @@ export function DiscoverMoreSection() {
       className="py-12"
     >
       <Container>
-        <h2 className="mb-8 text-center text-[24px] sm:text-[28px] font-extrabold tracking-[-0.02em] text-[#141416]">
+        <h2 className="mb-8 text-center text-[24px] sm:text-[28px] font-extrabold tracking-[-0.02em] text-ink">
           Discover More
         </h2>
 
@@ -114,15 +114,15 @@ export function DiscoverMoreSection() {
                   className="relative flex h-[84px] w-[84px] min-[375px]:h-[96px] min-[375px]:w-[96px] sm:h-[130px] sm:w-[130px] xl:h-[148px] xl:w-[148px] flex-col items-center justify-center overflow-hidden rounded-full text-center shadow-xs transition duration-300 group-hover:scale-[1.05] group-hover:shadow-md"
                   style={{
                     background:
-                      "repeating-linear-gradient(90deg, #8B1115 0px, #8B1115 10px, #9E181D 10px, #9E181D 20px)",
+                      "repeating-linear-gradient(90deg, #011E4C 0px, #011E4C 10px, #0A2F66 10px, #0A2F66 20px)",
                   }}
                 >
-                  <span className="font-serif text-[16px] sm:text-[22px] xl:text-[25px] font-semibold leading-[1.02] tracking-wide text-[#F3D27A]">
+                  <span className="font-serif text-[16px] sm:text-[22px] xl:text-[25px] font-semibold leading-[1.02] tracking-wide text-brand-light">
                     BEST
                     <br />
                     SELLERS
                   </span>
-                  <span className="mt-1 text-[10px] text-[#F3D27A]/80">✦</span>
+                  <span className="mt-1 text-[10px] text-brand-light/80">✦</span>
                 </span>
               ) : item.badgeType === "new-in" ? (
                 <span
@@ -152,7 +152,7 @@ export function DiscoverMoreSection() {
                 </span>
               )}
 
-              <span className="mt-3 max-w-[150px] text-[12px] sm:text-[14px] leading-[1.3] font-normal text-[#1A1A1A] transition-colors group-hover:text-[#D91F26]">
+              <span className="mt-3 max-w-[150px] text-[12px] sm:text-[14px] leading-[1.3] font-normal text-[#1A1A1A] transition-colors group-hover:text-brand">
                 {item.label}
               </span>
             </Link>

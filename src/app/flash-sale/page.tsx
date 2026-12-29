@@ -3,7 +3,7 @@ import { OfferPage } from "@/components/OfferPage";
 import { FLASH_SALE } from "@/data/offers";
 
 export const metadata: Metadata = {
-  title: `${FLASH_SALE.title} | Dhaka Online`,
+  title: `${FLASH_SALE.title} | OnlineDhaka`,
   description: FLASH_SALE.description,
 };
 

@@ -8,7 +8,7 @@ import { OfferProducts } from "./OfferProducts";
 /** Banner on top, the offer's products below. */
 export function OfferPage({ offer, slug }: { offer: Offer; slug: string }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#141416]">
+    <div className="flex min-h-screen flex-col bg-white text-ink">
       <Header activeSlug={slug} />
       <main className="flex-1 pb-16 pt-4">
         <Container>

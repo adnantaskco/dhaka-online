@@ -62,7 +62,7 @@ export function ElectronicsSection() {
   }
 
   const controlClass =
-    "flex h-9 w-9 items-center justify-center rounded-full border border-[#D4D4D8] bg-white text-[#141416] transition hover:bg-[#141416] hover:text-white cursor-pointer";
+    "flex h-9 w-9 items-center justify-center rounded-full border border-[#D4D4D8] bg-white text-ink transition hover:bg-ink hover:text-white cursor-pointer";
 
   return (
     <section
@@ -72,13 +72,13 @@ export function ElectronicsSection() {
     >
       <Container>
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-[#141416]">
+          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-ink">
             Electronics
           </h2>
           <div className="flex items-center gap-2">
             <Link
               href="/category/electronics"
-              className="mr-1 inline-flex items-center gap-0.5 text-xs font-semibold text-[#555555] hover:text-[#D91F26]"
+              className="mr-1 inline-flex items-center gap-0.5 text-xs font-semibold text-[#555555] hover:text-brand"
             >
               View all <ChevronRight className="h-3.5 w-3.5" />
             </Link>
@@ -133,7 +133,7 @@ export function ElectronicsSection() {
               <p className="mt-1.5 max-w-[280px] text-[13px] leading-relaxed text-white/80">
                 Over-ear headphones for work, travel and home.
               </p>
-              <span className="mt-4 inline-flex items-center gap-0.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#141416] transition group-hover:bg-[#D91F26] group-hover:text-white">
+              <span className="mt-4 inline-flex items-center gap-0.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-ink transition group-hover:bg-brand group-hover:text-white">
                 Shop headphones
                 <ChevronRight className="h-3.5 w-3.5 stroke-[2.6]" />
               </span>

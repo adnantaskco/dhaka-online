@@ -27,7 +27,7 @@ export function CategoryMenu() {
         aria-expanded={open}
         aria-controls="category-menu"
         onClick={onButtonClick}
-        className="flex h-full w-[206px] cursor-pointer items-center gap-2.5 bg-[#141416] px-4 text-[13.5px] font-bold text-white transition hover:bg-[#2A2A2E] xl:w-[230px]"
+        className="flex h-full w-[206px] cursor-pointer items-center gap-2.5 bg-ink px-4 text-[13.5px] font-bold text-white transition hover:bg-brand xl:w-[230px]"
       >
         <LayoutGrid className="h-[18px] w-[18px] shrink-0" />
         All Categories
@@ -54,7 +54,7 @@ export function CategoryMenu() {
                     onPointerEnter={() => setActiveSlug(slug)}
                     onFocus={() => setActiveSlug(slug)}
                     className={`flex items-center gap-3 px-4 py-2.5 text-[13.5px] font-medium transition ${
-                      isActive ? "bg-white text-[#D91F26]" : "text-[#222222]"
+                      isActive ? "bg-white text-brand" : "text-[#222222]"
                     }`}
                   >
                     <Icon className="h-[18px] w-[18px] shrink-0 stroke-[1.7]" />
@@ -68,14 +68,14 @@ export function CategoryMenu() {
 
           <div className="flex min-w-0 flex-1 flex-col p-6">
             <div className="flex items-center justify-between gap-4">
-              <p className="text-[17px] font-bold tracking-tight text-[#141416]">
+              <p className="text-[17px] font-bold tracking-tight text-ink">
                 {active.label}
               </p>
               <Link
                 href={`/category/${active.slug}`}
                 onClick={close}
                 aria-label={`Shop all ${active.label}`}
-                className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#D91F26] hover:underline"
+                className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand hover:underline"
               >
                 Shop all <ChevronRight className="h-3.5 w-3.5" />
               </Link>
@@ -87,7 +87,7 @@ export function CategoryMenu() {
                   <Link
                     href={`/category/${active.slug}?sub=${encodeURIComponent(type)}`}
                     onClick={close}
-                    className="inline-block rounded-full border border-[#E0E0E4] px-3.5 py-1.5 text-[12.5px] text-[#222222] transition hover:border-[#D91F26] hover:text-[#D91F26]"
+                    className="inline-block rounded-full border border-[#E0E0E4] px-3.5 py-1.5 text-[12.5px] text-[#222222] transition hover:border-brand hover:text-brand"
                   >
                     {type}
                   </Link>
@@ -112,10 +112,10 @@ export function CategoryMenu() {
                         className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     </span>
-                    <span className="mt-2 block truncate text-[12.5px] text-[#222222] group-hover:text-[#D91F26]">
+                    <span className="mt-2 block truncate text-[12.5px] text-[#222222] group-hover:text-brand">
                       {product.name}
                     </span>
-                    <span className="block text-[13px] font-bold text-[#141416]">
+                    <span className="block text-[13px] font-bold text-ink">
                       {formatPrice(product.price, currency)}
                     </span>
                   </Link>
@@ -125,13 +125,13 @@ export function CategoryMenu() {
 
             <div className="mt-auto pt-5 text-[12.5px]">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#EAEAEA] pt-4">
-                <span className="font-bold text-[#141416]">Collections</span>
+                <span className="font-bold text-ink">Collections</span>
                 {COLLECTIONS.map(({ slug, label }) => (
                   <Link
                     key={slug}
                     href={`/category/${slug}`}
                     onClick={close}
-                    className="text-[#55555E] transition hover:text-[#D91F26]"
+                    className="text-[#55555E] transition hover:text-brand"
                   >
                     {label}
                   </Link>

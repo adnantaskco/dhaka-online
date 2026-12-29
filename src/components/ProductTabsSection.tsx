@@ -102,8 +102,8 @@ export function ProductTabsSection() {
                 onClick={() => setActiveIndex(index)}
                 className={`-mb-px whitespace-nowrap border-b-2 pb-3 pt-2 text-[13px] min-[375px]:text-[14.5px] sm:text-[18px] font-bold tracking-tight transition cursor-pointer ${
                   isActive
-                    ? "border-[#D91F26] text-[#D91F26]"
-                    : "border-transparent text-[#63636B] hover:text-[#141416]"
+                    ? "border-brand text-brand"
+                    : "border-transparent text-[#63636B] hover:text-ink"
                 }`}
               >
                 {tab.label}
@@ -131,7 +131,7 @@ export function ProductTabsSection() {
           <div className="mt-8 text-center">
             <Link
               href={active.href}
-              className="inline-flex min-w-[200px] items-center justify-center rounded-[2px] border border-[#141416] px-8 py-3 text-sm font-semibold text-[#141416] transition hover:bg-[#141416] hover:text-white"
+              className="inline-flex min-w-[200px] items-center justify-center rounded-[2px] border border-ink px-8 py-3 text-sm font-semibold text-ink transition hover:bg-ink hover:text-white"
             >
               View all
             </Link>

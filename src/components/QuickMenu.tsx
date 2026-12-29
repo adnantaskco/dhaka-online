@@ -21,7 +21,7 @@ const LINKS: { label: string; href: string; icon: LucideIcon }[] = [
 const CONTACTS: { label: string; href: string; icon: LucideIcon }[] = [
   {
     label: "WhatsApp",
-    href: whatsAppUrl("Hello Dhaka Online, I have a question."),
+    href: whatsAppUrl("Hello OnlineDhaka, I have a question."),
     icon: MessageCircle,
   },
   { label: "Contact Us", href: `tel:${ORDER_PHONE}`, icon: Mail },
@@ -38,7 +38,7 @@ export function QuickMenuLinks({
   onSelect,
 }: QuickMenuLinksProps) {
   const { showToast } = useShop();
-  const iconClass = "h-[18px] w-[18px] shrink-0 text-[#D91F26]";
+  const iconClass = "h-[18px] w-[18px] shrink-0 text-brand";
 
   return (
     <>
@@ -93,7 +93,7 @@ export function QuickMenu() {
         aria-expanded={open}
         aria-controls="quick-menu"
         onClick={onButtonClick}
-        className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[#D91F26] px-4 text-[13px] font-bold text-white shadow-md transition hover:bg-[#B8181E]"
+        className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-brand px-4 text-[13px] font-bold text-white shadow-md transition hover:bg-brand-dark"
       >
         Menu
         <ChevronDown
@@ -109,7 +109,7 @@ export function QuickMenu() {
           <div className="w-56 rounded-2xl border border-[#E5E5E5] bg-white p-1.5 shadow-xl">
             <QuickMenuLinks
               onSelect={() => setOpen(false)}
-              itemClassName="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-[#141416] transition hover:bg-[#FDF0F0] hover:text-[#D91F26]"
+              itemClassName="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-ink transition hover:bg-brand-soft hover:text-brand"
             />
           </div>
         </div>

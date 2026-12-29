@@ -44,7 +44,7 @@ export function ProductCard({
       {/* Title Row */}
       <Link
         href={productHref(product)}
-        className="mt-2.5 truncate text-left text-[13.5px] sm:text-[14px] font-normal leading-snug text-[#222222] transition hover:text-[#D91F26]"
+        className="mt-2.5 truncate text-left text-[13.5px] sm:text-[14px] font-normal leading-snug text-[#222222] transition hover:text-brand"
         title={product.name}
       >
         {product.name}
@@ -53,7 +53,7 @@ export function ProductCard({
       {/* Price + Strikethrough + Outlined Cart-Plus Pill */}
       <div className="mt-1.5 flex items-center justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5">
-          <span className="text-[15px] sm:text-[16px] font-bold tracking-tight text-[#141416]">
+          <span className="text-[15px] sm:text-[16px] font-bold tracking-tight text-ink">
             {formatPrice(product.price, currency)}
           </span>
           {product.originalPrice > product.price && (
@@ -66,7 +66,7 @@ export function ProductCard({
         <button
           type="button"
           onClick={() => onQuickAdd(product, defaultColor, defaultSize)}
-          className="inline-flex h-[28px] pointer-coarse:h-9 shrink-0 items-center justify-center rounded-full border border-[#333333] bg-white px-3 text-[#222222] transition hover:bg-[#141416] hover:text-white cursor-pointer"
+          className="inline-flex h-[28px] pointer-coarse:h-9 shrink-0 items-center justify-center rounded-full border border-[#333333] bg-white px-3 text-[#222222] transition hover:bg-ink hover:text-white cursor-pointer"
           aria-label={`Add ${product.name} to cart`}
           title="Add to cart"
         >
@@ -115,7 +115,7 @@ export function ProductCard({
         <div className="mt-2.5">
           <div className="h-1 w-full overflow-hidden rounded-full bg-[#ECECF0]">
             <div
-              className="h-full rounded-full bg-[#D91F26]"
+              className="h-full rounded-full bg-brand"
               style={{ width: `${product.claimedPercent}%` }}
             />
           </div>

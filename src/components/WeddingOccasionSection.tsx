@@ -47,12 +47,12 @@ export function WeddingOccasionSection() {
     >
       <Container>
         <div className="mb-4 flex items-end justify-between gap-3">
-          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-[#141416]">
+          <h2 className="text-[22px] sm:text-[26px] font-extrabold uppercase tracking-[-0.015em] text-ink">
             Wedding &amp; Occasion
           </h2>
           <Link
             href="/category/wedding"
-            className="shrink-0 text-xs font-semibold text-[#555555] hover:text-[#D91F26] inline-flex items-center gap-0.5"
+            className="shrink-0 text-xs font-semibold text-[#555555] hover:text-brand inline-flex items-center gap-0.5"
           >
             View all <ChevronRight className="h-3.5 w-3.5" />
           </Link>
@@ -72,7 +72,7 @@ export function WeddingOccasionSection() {
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className={`object-cover ${card.objectPosition} transition duration-700 ease-out group-hover:scale-[1.04]`}
               />
-              <span className="absolute bottom-3 sm:bottom-7 left-1/2 inline-flex -translate-x-1/2 items-center gap-0.5 whitespace-nowrap rounded-full bg-white px-2 min-[375px]:px-2.5 sm:px-4 py-1.5 text-[10px] sm:text-[13px] xl:text-[15px] font-bold uppercase tracking-[-0.01em] text-[#141416] shadow-sm transition group-hover:bg-[#141416] group-hover:text-white">
+              <span className="absolute bottom-3 sm:bottom-7 left-1/2 inline-flex -translate-x-1/2 items-center gap-0.5 whitespace-nowrap rounded-full bg-white px-2 min-[375px]:px-2.5 sm:px-4 py-1.5 text-[10px] sm:text-[13px] xl:text-[15px] font-bold uppercase tracking-[-0.01em] text-ink shadow-sm transition group-hover:bg-ink group-hover:text-white">
                 {card.label}
                 <ChevronRight className="hidden min-[375px]:block h-3.5 w-3.5 stroke-[2.6]" />
               </span>

@@ -22,11 +22,11 @@ export function FlashDealsSection() {
           cardClassName="w-[40vw] max-w-[180px] sm:w-[180px] lg:w-[calc((100%-5rem)/6)] lg:max-w-none"
           heading={
             <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#E61938]">
-                <span className="h-2 w-2 rounded-full bg-[#E61938] animate-pulse" />
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-brand">
+                <span className="h-2 w-2 rounded-full bg-brand animate-pulse" />
                 <span>Limited-Time Offers</span>
               </div>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#141416]">
+              <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-ink">
                 Today&apos;s Flash Deals
               </h2>
             </div>
@@ -34,18 +34,18 @@ export function FlashDealsSection() {
           actions={
             <>
               <div className="inline-flex items-center gap-3 rounded-full border border-[#E8E8EC] bg-white px-4 py-2 shadow-xs">
-                <Clock className="h-4 w-4 text-[#E61938]" />
+                <Clock className="h-4 w-4 text-brand" />
                 <span className="text-xs font-medium text-[#63636B]">Ends in</span>
                 <FlashCountdown
-                  className="text-xs font-bold text-[#141416]"
-                  boxClassName="rounded bg-[#141416] px-1.5 py-0.5 text-white"
-                  lastBoxClassName="rounded bg-[#E61938] px-1.5 py-0.5 text-white"
+                  className="text-xs font-bold text-ink"
+                  boxClassName="rounded bg-ink px-1.5 py-0.5 text-white"
+                  lastBoxClassName="rounded bg-brand px-1.5 py-0.5 text-white"
                 />
               </div>
 
               <Link
                 href="/flash-sale"
-                className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#141416] hover:text-[#D91F26]"
+                className="inline-flex items-center gap-0.5 text-xs font-semibold text-ink hover:text-brand"
               >
                 View all <ChevronRight className="h-3.5 w-3.5" />
               </Link>

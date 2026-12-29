@@ -1,33 +1,29 @@
 @import "tailwindcss";
 
+/* The brand palette, taken from the logo (public/logo.jpeg). Components use
+   these names (bg-brand, text-ink...), so a colour is changed only here. */
 :root {
-  --brand-red: #e61938;
-  --brand-red-dark: #c4122e;
-  --ink: #141416;
-  --ink-muted: #63636b;
-  --surface: #ffffff;
-  --surface-soft: #f5f5f7;
-  --surface-warm: #faf5ef;
-  --border-hairline: #e8e8ec;
-  --trust-teal: #0f766e;
+  --brand: #0e69af; /* mid blue: buttons, links, highlights */
+  --brand-dark: #0a4e86; /* hover on brand */
+  --brand-light: #74c8f4; /* sky blue, for text on navy */
+  --brand-soft: #eaf4fc; /* tinted backgrounds */
+  --ink: #011e4c; /* navy: text, dark buttons, footer */
+  --danger: #c62828; /* errors only */
 }
 
 @theme inline {
-  --color-brand: var(--brand-red);
-  --color-brand-dark: var(--brand-red-dark);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-light: var(--brand-light);
+  --color-brand-soft: var(--brand-soft);
   --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-surface: var(--surface);
-  --color-surface-soft: var(--surface-soft);
-  --color-surface-warm: var(--surface-warm);
-  --color-hairline: var(--border-hairline);
-  --color-trust: var(--trust-teal);
+  --color-danger: var(--danger);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 }
 
 body {
-  background: var(--surface);
+  background: #ffffff;
   color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
