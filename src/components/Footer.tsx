@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "./Container";
-import { BrandLogoFull } from "./BrandLogo";
+import { BrandLogo } from "./BrandLogo";
 import { useShop } from "./ShopProvider";
 
 const SHOP_LINKS = [
@@ -30,8 +31,6 @@ const COMPANY_LINKS = [
   { label: "Graphic Shop", href: "/category/graphic-shop" },
 ];
 
-const PAYMENT_METHODS = ["Visa", "Mastercard", "PayPal", "Apple Pay", "Klarna"];
-
 export function Footer() {
   const { currency } = useShop();
 
@@ -39,22 +38,24 @@ export function Footer() {
     <footer className="bg-ink text-white border-t border-white/10">
       <Container className="py-14 grid grid-cols-2 md:grid-cols-12 gap-8">
         <div className="col-span-2 md:col-span-4 space-y-4">
-          <BrandLogoFull />
+          {/* The logo is partly navy, so it needs white behind it here */}
+          <span className="inline-flex rounded-md bg-white px-4 py-3">
+            <BrandLogo size="md" />
+          </span>
           <p className="max-w-xs text-xs leading-relaxed text-white/60">
             Global direct-to-consumer lifestyle platform — reimagined for
             clarity, custom-fit confidence, and transparent international
             delivery.
           </p>
-          <div className="flex flex-wrap gap-2 pt-1 text-[10px] font-semibold text-white/70">
-            {PAYMENT_METHODS.map((pm) => (
-              <span
-                key={pm}
-                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1"
-              >
-                {pm}
-              </span>
-            ))}
-          </div>
+          {/* The picture has empty edges; the margins line its cards up with the text */}
+          <Image
+            src="/images/visacard.webp"
+            alt="Payment methods: PayPal, Visa, Discover, Amex, Mastercard, Maestro, Amazon Pay, Apple Pay, Google Pay, Stripe and more"
+            width={1675}
+            height={608}
+            sizes="320px"
+            className="-ml-[17px] h-auto w-[320px] max-w-[calc(100%+34px)]"
+          />
         </div>
 
         {[

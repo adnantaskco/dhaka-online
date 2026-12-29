@@ -8,10 +8,10 @@ import { Container } from "./Container";
 
 const HERO_SLIDES = [
   {
-    id: "womens-fashion",
-    alt: "Women's Fashion Up To 25% Off",
-    href: "/category/women",
-    image: "/images/fashion.jpg",
+    id: "Shop All",
+    alt: "Shop All Categories",
+    href: "/category/All",
+    image: "/images/one.png",
     imgClass: "object-cover object-center",
     bgClass: "bg-[#F4F0EE]",
   },
@@ -19,23 +19,23 @@ const HERO_SLIDES = [
     id: "kitchen-cookware",
     alt: "Kitchen & Cookware Essentials",
     href: "/category/home-decor?sub=Kitchen%20%26%20Dining",
-    image: "/images/kitchen.jpg",
-    imgClass: "object-cover object-left",
+    image: "/images/kitchen-cookware.jpg",
+    imgClass: "object-cover object-center",
     bgClass: "bg-[#3B281B]",
   },
   {
     id: "home-interior",
     alt: "Home Decor & Living",
     href: "/category/home-decor",
-    image: "/images/interior.jpg",
+    image: "/images/home-interior.jpg",
     imgClass: "object-cover object-center",
     bgClass: "bg-[#E2E4E6]",
   },
   {
     id: "summer-sale",
-    alt: "Summer Sale Up To 70% Off",
-    href: "/flash-sale",
-    image: "/images/summer.jpg",
+    alt: "Electronics Summer Sale",
+    href: "/category/Electronics",
+    image: "/images/charger.jpg",
     imgClass: "object-cover object-center",
     bgClass: "bg-[#DFF0FA]",
   },
@@ -65,7 +65,7 @@ const HERO_SIDE_CARDS = {
       id: "belts",
       alt: "Leather Belts & Men's Accessories",
       image: "/images/balt.jpg",
-      imgClass: "object-contain object-center",
+      imgClass: "",
       bgClass: "bg-[#ECECEC]",
       href: "/category/accessories",
     },
@@ -73,7 +73,7 @@ const HERO_SIDE_CARDS = {
       id: "sunglasses",
       alt: "Sunglasses & Eyewear",
       image: "/images/sunglass.jpg",
-      imgClass: "object-cover object-center",
+      imgClass: "",
       bgClass: "bg-[#EDE0D3]",
       href: "/category/accessories?sub=Accessories",
     },
@@ -126,17 +126,6 @@ export function HeroSection() {
               aria-label={currentHero.alt}
               className="absolute inset-0 block"
             >
-              {/* Below lg the whole banner is shown; a blurred copy fills any
-                  gap beside images that are narrower than the box. */}
-              <Image
-                key={`${currentHero.image}-backdrop`}
-                src={currentHero.image}
-                alt=""
-                aria-hidden
-                fill
-                sizes="(max-width: 1024px) 100vw, 56vw"
-                className="scale-110 object-cover blur-xl lg:hidden"
-              />
               <Image
                 key={currentHero.image}
                 src={currentHero.image}
@@ -144,7 +133,7 @@ export function HeroSection() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 56vw"
-                className={`${currentHero.imgClass} max-lg:object-contain transition duration-700 ease-out group-hover:scale-[1.02]`}
+                className={`${currentHero.imgClass} transition duration-700 ease-out group-hover:scale-[1.02]`}
               />
             </Link>
 

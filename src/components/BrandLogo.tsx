@@ -35,19 +35,3 @@ export function BrandLogo({ size = "md" }: { size?: keyof typeof SIZES }) {
     </span>
   );
 }
-
-/** The whole logo with its tagline, on white so it also works on navy. */
-export function BrandLogoFull() {
-  return (
-    <span className="inline-block rounded-md bg-white px-4 py-3">
-      <Image
-        src="/images/brand/logo-full.png"
-        alt="OnlineDhaka: Shop Smart, Live Better"
-        width={1366}
-        height={823}
-        sizes="200px"
-        className="h-auto w-[176px]"
-      />
-    </span>
-  );
-}
